@@ -1,0 +1,289 @@
+import SwiftUI
+
+struct DeviceDetailView: View {
+    let deviceId: String
+    let mac: String?
+
+    @EnvironmentObject var bleManager: BLEObserverManager
+    @EnvironmentObject var settings: AppSettings
+    @EnvironmentObject var profileStore: DeviceProfileStore
+    @EnvironmentObject var logStore: TemperatureLogStore
+
+    @State private var range: ChartRange = .hour
+    @State private var records: [TemperatureLogRecord] = []
+    private var deviceKey: String { deviceId }
+
+    private var device: DiscoveredDevice? {
+        bleManager.device(for: deviceKey)
+    }
+
+    private var profile: DeviceProfile? {
+        profileStore.profile(for: deviceKey)
+    }
+
+    private var liveState: LiveDeviceState? {
+        bleManager.liveDevicesByKey[deviceKey]
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                headerSection
+                    .padding(.horizontal)
+                dialSection
+                    .padding(.horizontal)
+                actionRow
+                    .padding(.horizontal)
+                historySection
+                    .padding(.horizontal)
+                readingsSection
+                    .padding(.horizontal)
+            }
+        }
+        .background(AppStyle.background.ignoresSafeArea())
+        .navigationTitle("")
+        .navigationBarTitleDisplayMode(.inline)
+        .onAppear {
+            reloadRecords()
+        }
+        .onChange(of: range) { _ in
+            reloadRecords()
+        }
+        .onChange(of: logStore.lastUpdateToken) { _ in
+            reloadRecords()
+        }
+    }
+
+    private var headerSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            HStack(spacing: 10) {
+                Image("AppIconImage")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 28, height: 28)
+                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                    .shadow(color: AppStyle.shadow, radius: 4, x: 0, y: 2)
+
+                Text(device?.displayName ?? "Unknown")
+                    .font(.system(size: 28, weight: .semibold, design: .rounded))
+                    .foregroundColor(AppStyle.primaryText)
+            }
+            Text(subtitleText)
+                .font(.caption)
+                .foregroundColor(AppStyle.secondaryText)
+
+            HStack(spacing: 8) {
+                StatusPill(text: statusText, color: statusColor)
+                if let lastSeen = device?.lastSeen {
+                    let seconds = Int(Date().timeIntervalSince(lastSeen))
+                    StatusPill(text: "Last seen \(seconds)s ago", color: AppStyle.secondaryText)
+                }
+            }
+            Text("Connected means a matched BLE sensor is receiving broadcast data (no pairing).")
+                .font(.caption)
+                .foregroundColor(AppStyle.secondaryText)
+        }
+    }
+
+    private var dialSection: some View {
+        Card {
+            VStack(spacing: 16) {
+                if device == nil && liveState == nil {
+                    Text("No recent broadcasts")
+                        .foregroundColor(AppStyle.secondaryText)
+                        .frame(maxWidth: .infinity, minHeight: 200)
+                } else {
+                    ThermostatDialDisplayView(
+                        temperatureC: liveState?.temperatureC,
+                        isViolation: isViolation,
+                        lastUpdated: liveState?.lastSeen,
+                        unit: profile?.unit ?? .c,
+                        lowThreshold: profile?.lowThresholdEnabled == true ? profile?.lowThresholdC : nil,
+                        highThreshold: profile?.highThresholdEnabled == true ? profile?.highThresholdC : nil
+                    )
+                    .frame(height: 260)
+                }
+
+                HStack(spacing: 16) {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Low")
+                            .font(.caption)
+                            .foregroundColor(AppStyle.secondaryText)
+                        Text(thresholdText(value: profile?.lowThresholdEnabled == true ? profile?.lowThresholdC : nil))
+                            .font(.headline)
+                            .foregroundColor(AppStyle.primaryText)
+                    }
+                    Spacer()
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("High")
+                            .font(.caption)
+                            .foregroundColor(AppStyle.secondaryText)
+                        Text(thresholdText(value: profile?.highThresholdEnabled == true ? profile?.highThresholdC : nil))
+                            .font(.headline)
+                            .foregroundColor(AppStyle.primaryText)
+                    }
+                    Spacer()
+                    if let voltage = liveState?.batteryVoltage {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Battery")
+                                .font(.caption)
+                                .foregroundColor(AppStyle.secondaryText)
+                            Text(String(format: "%.2f V", voltage))
+                                .font(.headline)
+                                .foregroundColor(AppStyle.primaryText)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private var actionRow: some View {
+        HStack(spacing: 12) {
+            Button(action: toggleScan) {
+                Text(bleManager.isScanningEnabled ? "Stop Scan" : "Scan")
+                    .font(.headline)
+                    .foregroundColor(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 12)
+                    .background(AppStyle.accent)
+                    .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+            }
+
+            NavigationLink {
+                DeviceSettingsView(profileKey: deviceKey)
+            } label: {
+                Image(systemName: "gearshape")
+                    .font(.headline)
+                    .foregroundColor(AppStyle.primaryText)
+                    .frame(width: 44, height: 44)
+                    .background(AppStyle.cardBackground)
+                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    .shadow(color: AppStyle.shadow, radius: 8, x: 0, y: 4)
+            }
+        }
+    }
+
+    private var historySection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "History")
+
+            Picker("Range", selection: $range) {
+                ForEach(ChartRange.allCases, id: \.self) { range in
+                    Text(range.label).tag(range)
+                }
+            }
+            .pickerStyle(.segmented)
+
+            Card {
+                HistoryChartView(
+                    records: records,
+                    unit: profile?.unit ?? .c,
+                    lowThresholdEnabled: profile?.lowThresholdEnabled ?? false,
+                    lowThresholdC: profile?.lowThresholdC ?? 0.0,
+                    highThresholdEnabled: profile?.highThresholdEnabled ?? false,
+                    highThresholdC: profile?.highThresholdC ?? 0.0
+                )
+            }
+        }
+    }
+
+    private var readingsSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            SectionHeader(title: "Recent Readings")
+            Card {
+                VStack(spacing: 10) {
+                    if records.isEmpty {
+                        Text("No readings yet")
+                            .foregroundColor(AppStyle.secondaryText)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                    } else {
+                        ForEach(records.suffix(12)) { record in
+                            HStack {
+                                Text(record.timestamp.formatted(date: .omitted, time: .standard))
+                                    .font(.caption)
+                                    .foregroundColor(AppStyle.secondaryText)
+                                Spacer()
+                                let display = TemperatureConverter.toDisplay(record.temperatureC, unit: profile?.unit ?? .c)
+                                Text("\(String(format: "%.2f", display)) \(TemperatureConverter.symbol(for: profile?.unit ?? .c))")
+                                    .font(.caption)
+                                    .foregroundColor(record.isViolation ? AppStyle.warning : AppStyle.primaryText)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private var statusText: String {
+        if isConnected {
+            return "Connected"
+        }
+        if bleManager.isScanningActive {
+            return "Scanning"
+        }
+        return "Disconnected"
+    }
+
+    private var statusColor: Color {
+        if isViolation { return AppStyle.warning }
+        if isConnected { return AppStyle.accent }
+        return AppStyle.secondaryText
+    }
+
+    private func thresholdText(value: Double?) -> String {
+        guard let value else { return "—" }
+        let display = TemperatureConverter.toDisplay(value, unit: profile?.unit ?? .c)
+        return String(format: "%.1f", display)
+    }
+
+    private func toggleScan() {
+        bleManager.toggleScanningEnabled()
+    }
+
+    private func reloadRecords() {
+        let since = Date().addingTimeInterval(-range.duration)
+        records = logStore.fetchRecent(deviceId: deviceKey, since: since)
+    }
+
+    private var isViolation: Bool {
+        guard let temp = liveState?.temperatureC, let profile else { return false }
+        return ThresholdEvaluator.isViolation(temperatureC: temp, profile: profile)
+    }
+
+    private var isConnected: Bool {
+        guard let liveState else { return false }
+        return liveState.companyMatch && liveState.batteryVoltage != nil && Date().timeIntervalSince(liveState.lastSeen) <= 10
+    }
+
+    private var subtitleText: String {
+        let identifier = mac ?? deviceKey
+        if let localName = profile?.localName, !(profile?.customName.isEmpty ?? true) {
+            return "\(localName) • \(identifier)"
+        }
+        return profile?.localName ?? identifier
+    }
+}
+
+enum ChartRange: CaseIterable {
+    case hour
+    case day
+    case week
+
+    var duration: TimeInterval {
+        switch self {
+        case .hour: return 60 * 60
+        case .day: return 60 * 60 * 24
+        case .week: return 60 * 60 * 24 * 7
+        }
+    }
+
+    var label: String {
+        switch self {
+        case .hour: return "1h"
+        case .day: return "24h"
+        case .week: return "7d"
+        }
+    }
+}

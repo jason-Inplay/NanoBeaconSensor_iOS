@@ -1,0 +1,11 @@
+test/api/formula/formula_struct_generator_spec.rb:1.8439889999572188
+test/dev-cmd/contributions_spec.rb:0.30167299997992814
+test/livecheck/strategy/gnu_spec.rb:1.815235000103712
+test/dev-cmd/bump-cask-pr_spec.rb:1.9585890001617372
+test/rubocops/cask/uninstall_methods_order_spec.rb:2.6143839999567717
+test/mcp_server_spec.rb:2.9406630001030862
+test/bundle/commands/cleanup_spec.rb:3.0761720000300556
+test/services/system_spec.rb:3.1876789999660105
+test/cask/cask_spec.rb:19.52147199981846
+test/bundle/formula_installer_spec.rb:28.867729999823496
+test/utils/github_spec.rb:86.07641199999489
