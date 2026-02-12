@@ -2,15 +2,15 @@ Privacy Policy
 
 Last updated: February 2026
 
-This Privacy Policy describes how NanoBeacon Thermostat (“the App”) handles information.
+This Privacy Policy describes how NanoBeacon Sensor (“the App”) handles information.
 
-NanoBeacon Thermostat is developed by InPlay Inc. and is designed to work with InPlay IN120-based wireless temperature sensor hardware.
+NanoBeacon Sensor is developed by InPlay Inc. and is designed to work with InPlay IN120-based wireless temperature sensor hardware.
 
 ⸻
 
 Information Collection and Use
 
-NanoBeacon Thermostat does not collect, store, transmit, or share any personal data.
+NanoBeacon Sensor app does not collect, store, transmit, or share any personal data.
 
 Specifically, the App:
 	•	Does not require user accounts or login
@@ -46,7 +46,7 @@ This data never leaves your device.
 
 Third-Party Services
 
-NanoBeacon Thermostat does not integrate with third-party services, analytics platforms, or advertising networks.
+NanoBeacon Sensor app does not integrate with third-party services, analytics platforms, or advertising networks.
 
 The App relies only on standard Apple iOS system frameworks.
 
@@ -54,7 +54,7 @@ The App relies only on standard Apple iOS system frameworks.
 
 Children’s Privacy
 
-NanoBeacon Thermostat does not knowingly collect personal information from anyone, including children under the age of 13.
+NanoBeacon Sensor app does not knowingly collect personal information from anyone, including children under the age of 13.
 
 ⸻
 
