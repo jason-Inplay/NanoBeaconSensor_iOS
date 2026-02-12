@@ -2,7 +2,7 @@ Terms of Use
 
 Last updated: February 2026
 
-These Terms of Use (“Terms”) govern your use of the IN120 Thermostat mobile application (the “App”), developed and provided by Jason Wu (“Developer”, “we”, “us”).
+These Terms of Use (“Terms”) govern your use of the IN120 Sensor mobile application (the “App”), developed and provided by InPlay Inc (“Developer”, “we”, “us”).
 
 By downloading, installing, or using the App, you agree to be bound by these Terms. If you do not agree, do not use the App.
 
@@ -10,7 +10,7 @@ By downloading, installing, or using the App, you agree to be bound by these Ter
 
 1. Description of the App
 
-IN120 Thermostat is a companion application designed for use with InPlay IN120 compatible wireless temperature sensor hardware.
+IN120 Sensor is a companion application designed for use with InPlay IN120 compatible wireless temperature sensor hardware.
 
 The App:
 	•	Scans for nearby IN120 sensors using Bluetooth Low Energy (BLE) advertising packets
@@ -71,7 +71,7 @@ For details, see the Privacy Policy.
 
 6. Intellectual Property
 
-The App, including its design, code, text, and graphics, is owned by Jason Wu and is protected by applicable intellectual property laws.
+The App, including its design, code, text, and graphics, is owned by InPlay Inc and is protected by applicable intellectual property laws.
 
 You are granted a limited, non-exclusive, non-transferable license to use the App for personal or internal evaluation purposes.
 
