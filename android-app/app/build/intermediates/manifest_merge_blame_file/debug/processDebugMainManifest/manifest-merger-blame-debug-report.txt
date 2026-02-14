@@ -1,0 +1,298 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.inplaytech.nanobeaconthermostat"
+4    android:versionCode="1"
+5    android:versionName="1.0.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="35" />
+10
+11    <uses-feature
+11-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:4:5-90
+12        android:name="android.hardware.bluetooth_le"
+12-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:4:19-63
+13        android:required="true" />
+13-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:4:64-87
+14
+15    <uses-permission
+15-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:6:5-95
+16        android:name="android.permission.BLUETOOTH"
+16-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:6:22-65
+17        android:maxSdkVersion="30" />
+17-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:6:66-92
+18    <uses-permission
+18-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:7:5-101
+19        android:name="android.permission.BLUETOOTH_ADMIN"
+19-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:7:22-71
+20        android:maxSdkVersion="30" />
+20-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:7:72-98
+21    <uses-permission
+21-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:8:5-106
+22        android:name="android.permission.ACCESS_FINE_LOCATION"
+22-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:8:22-76
+23        android:maxSdkVersion="30" />
+23-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:8:77-103
+24    <uses-permission
+24-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:10:5-12:58
+25        android:name="android.permission.BLUETOOTH_SCAN"
+25-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:11:9-57
+26        android:usesPermissionFlags="neverForLocation" />
+26-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:12:9-55
+27    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+27-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:13:5-76
+27-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:13:22-73
+28    <uses-permission android:name="android.permission.CAMERA" />
+28-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:14:5-65
+28-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:14:22-62
+29
+30    <permission
+30-->[androidx.core:core:1.15.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e642bebf110f349580b58a68af6e9bb1/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+31        android:name="com.inplaytech.nanobeaconthermostat.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+31-->[androidx.core:core:1.15.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e642bebf110f349580b58a68af6e9bb1/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+32        android:protectionLevel="signature" />
+32-->[androidx.core:core:1.15.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e642bebf110f349580b58a68af6e9bb1/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
+33
+34    <uses-permission android:name="com.inplaytech.nanobeaconthermostat.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+34-->[androidx.core:core:1.15.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e642bebf110f349580b58a68af6e9bb1/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+34-->[androidx.core:core:1.15.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e642bebf110f349580b58a68af6e9bb1/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+35    <!-- <uses-sdk android:minSdkVersion="14"/> -->
+36    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+36-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:25:5-79
+36-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:25:22-76
+37    <uses-permission android:name="android.permission.INTERNET" />
+37-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:26:5-67
+37-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:26:22-64
+38
+39    <application
+39-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:16:5-33:19
+40        android:name="com.inplaytech.nanobeaconthermostat.app.NanoBeaconApp"
+40-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:17:9-42
+41        android:allowBackup="true"
+41-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:18:9-35
+42        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+42-->[androidx.core:core:1.15.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e642bebf110f349580b58a68af6e9bb1/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
+43        android:debuggable="true"
+44        android:extractNativeLibs="false"
+45        android:icon="@mipmap/ic_launcher"
+45-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:19:9-43
+46        android:label="NanoBeacon Thermostat"
+46-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:21:9-46
+47        android:roundIcon="@mipmap/ic_launcher_round"
+47-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:20:9-54
+48        android:supportsRtl="true"
+48-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:22:9-35
+49        android:theme="@style/Theme.NanoBeaconThermostat" >
+49-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:23:9-58
+50        <activity
+50-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:24:9-32:20
+51            android:name="com.inplaytech.nanobeaconthermostat.app.MainActivity"
+51-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:25:13-45
+52            android:exported="true" >
+52-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:26:13-36
+53            <intent-filter>
+53-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:27:13-31:29
+54                <action android:name="android.intent.action.MAIN" />
+54-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:28:17-69
+54-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:28:25-66
+55
+56                <category android:name="android.intent.category.LAUNCHER" />
+56-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:30:17-77
+56-->/Users/jasonwu/AndroidStudioProjects/NanoBeaconThermostat/android-app/app/src/main/AndroidManifest.xml:30:27-74
+57            </intent-filter>
+58        </activity>
+59        <!--
+60        Service for holding metadata. Cannot be instantiated.
+61        Metadata will be merged from other manifests.
+62        -->
+63        <service
+63-->[androidx.camera:camera-core:1.3.4] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9df79934d6af377548914f498d631c77/transformed/camera-core-1.3.4/AndroidManifest.xml:29:9-33:78
+64            android:name="androidx.camera.core.impl.MetadataHolderService"
+64-->[androidx.camera:camera-core:1.3.4] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9df79934d6af377548914f498d631c77/transformed/camera-core-1.3.4/AndroidManifest.xml:30:13-75
+65            android:enabled="false"
+65-->[androidx.camera:camera-core:1.3.4] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9df79934d6af377548914f498d631c77/transformed/camera-core-1.3.4/AndroidManifest.xml:31:13-36
+66            android:exported="false" >
+66-->[androidx.camera:camera-core:1.3.4] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9df79934d6af377548914f498d631c77/transformed/camera-core-1.3.4/AndroidManifest.xml:32:13-37
+67            <meta-data
+67-->[androidx.camera:camera-camera2:1.3.4] /Users/jasonwu/.gradle/caches/9.0.0/transforms/96a1b34a3d87d4d45b4778a9d905c749/transformed/camera-camera2-1.3.4/AndroidManifest.xml:30:13-32:89
+68                android:name="androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER"
+68-->[androidx.camera:camera-camera2:1.3.4] /Users/jasonwu/.gradle/caches/9.0.0/transforms/96a1b34a3d87d4d45b4778a9d905c749/transformed/camera-camera2-1.3.4/AndroidManifest.xml:31:17-103
+69                android:value="androidx.camera.camera2.Camera2Config$DefaultProvider" />
+69-->[androidx.camera:camera-camera2:1.3.4] /Users/jasonwu/.gradle/caches/9.0.0/transforms/96a1b34a3d87d4d45b4778a9d905c749/transformed/camera-camera2-1.3.4/AndroidManifest.xml:32:17-86
+70        </service>
+71        <service
+71-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/23e2f2bd9eece1c1afc9dddad94d43d3/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:9:9-15:19
+72            android:name="com.google.mlkit.common.internal.MlKitComponentDiscoveryService"
+72-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/23e2f2bd9eece1c1afc9dddad94d43d3/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:10:13-91
+73            android:directBootAware="true"
+73-->[com.google.mlkit:common:18.11.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ed9e76d24394a7a0145ad38878ca3174/transformed/common-18.11.0/AndroidManifest.xml:17:13-43
+74            android:exported="false" >
+74-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/23e2f2bd9eece1c1afc9dddad94d43d3/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:11:13-37
+75            <meta-data
+75-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/23e2f2bd9eece1c1afc9dddad94d43d3/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:12:13-14:85
+76                android:name="com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar"
+76-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/23e2f2bd9eece1c1afc9dddad94d43d3/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:13:17-120
+77                android:value="com.google.firebase.components.ComponentRegistrar" />
+77-->[com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/23e2f2bd9eece1c1afc9dddad94d43d3/transformed/play-services-mlkit-barcode-scanning-18.3.1/AndroidManifest.xml:14:17-82
+78            <meta-data
+78-->[com.google.mlkit:vision-common:17.3.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/bd0f30d24e65d81e11dfdca6e230bdab/transformed/vision-common-17.3.0/AndroidManifest.xml:12:13-14:85
+79                android:name="com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar"
+79-->[com.google.mlkit:vision-common:17.3.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/bd0f30d24e65d81e11dfdca6e230bdab/transformed/vision-common-17.3.0/AndroidManifest.xml:13:17-124
+80                android:value="com.google.firebase.components.ComponentRegistrar" />
+80-->[com.google.mlkit:vision-common:17.3.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/bd0f30d24e65d81e11dfdca6e230bdab/transformed/vision-common-17.3.0/AndroidManifest.xml:14:17-82
+81            <meta-data
+81-->[com.google.mlkit:common:18.11.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ed9e76d24394a7a0145ad38878ca3174/transformed/common-18.11.0/AndroidManifest.xml:20:13-22:85
+82                android:name="com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar"
+82-->[com.google.mlkit:common:18.11.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ed9e76d24394a7a0145ad38878ca3174/transformed/common-18.11.0/AndroidManifest.xml:21:17-120
+83                android:value="com.google.firebase.components.ComponentRegistrar" />
+83-->[com.google.mlkit:common:18.11.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ed9e76d24394a7a0145ad38878ca3174/transformed/common-18.11.0/AndroidManifest.xml:22:17-82
+84        </service>
+85
+86        <provider
+86-->[com.google.mlkit:common:18.11.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ed9e76d24394a7a0145ad38878ca3174/transformed/common-18.11.0/AndroidManifest.xml:9:9-13:38
+87            android:name="com.google.mlkit.common.internal.MlKitInitProvider"
+87-->[com.google.mlkit:common:18.11.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ed9e76d24394a7a0145ad38878ca3174/transformed/common-18.11.0/AndroidManifest.xml:10:13-78
+88            android:authorities="com.inplaytech.nanobeaconthermostat.mlkitinitprovider"
+88-->[com.google.mlkit:common:18.11.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ed9e76d24394a7a0145ad38878ca3174/transformed/common-18.11.0/AndroidManifest.xml:11:13-69
+89            android:exported="false"
+89-->[com.google.mlkit:common:18.11.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ed9e76d24394a7a0145ad38878ca3174/transformed/common-18.11.0/AndroidManifest.xml:12:13-37
+90            android:initOrder="99" />
+90-->[com.google.mlkit:common:18.11.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ed9e76d24394a7a0145ad38878ca3174/transformed/common-18.11.0/AndroidManifest.xml:13:13-35
+91
+92        <activity
+92-->[androidx.compose.ui:ui-test-manifest:1.9.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ac95899a246531acdc1ca8a2e0aaf9a7/transformed/ui-test-manifest-1.9.0/AndroidManifest.xml:23:9-26:79
+93            android:name="androidx.activity.ComponentActivity"
+93-->[androidx.compose.ui:ui-test-manifest:1.9.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ac95899a246531acdc1ca8a2e0aaf9a7/transformed/ui-test-manifest-1.9.0/AndroidManifest.xml:24:13-63
+94            android:exported="true"
+94-->[androidx.compose.ui:ui-test-manifest:1.9.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ac95899a246531acdc1ca8a2e0aaf9a7/transformed/ui-test-manifest-1.9.0/AndroidManifest.xml:25:13-36
+95            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+95-->[androidx.compose.ui:ui-test-manifest:1.9.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/ac95899a246531acdc1ca8a2e0aaf9a7/transformed/ui-test-manifest-1.9.0/AndroidManifest.xml:26:13-76
+96        <activity
+96-->[androidx.compose.ui:ui-tooling-android:1.9.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/49a95a1377d2599d1ec48d5fac543148/transformed/ui-tooling/AndroidManifest.xml:23:9-25:39
+97            android:name="androidx.compose.ui.tooling.PreviewActivity"
+97-->[androidx.compose.ui:ui-tooling-android:1.9.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/49a95a1377d2599d1ec48d5fac543148/transformed/ui-tooling/AndroidManifest.xml:24:13-71
+98            android:exported="true" />
+98-->[androidx.compose.ui:ui-tooling-android:1.9.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/49a95a1377d2599d1ec48d5fac543148/transformed/ui-tooling/AndroidManifest.xml:25:13-36
+99        <activity
+99-->[com.google.android.gms:play-services-base:18.5.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/1168e69e466f1be0d05f8b6ff7224dd2/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:9-173
+100            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+100-->[com.google.android.gms:play-services-base:18.5.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/1168e69e466f1be0d05f8b6ff7224dd2/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:19-85
+101            android:exported="false"
+101-->[com.google.android.gms:play-services-base:18.5.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/1168e69e466f1be0d05f8b6ff7224dd2/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:146-170
+102            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+102-->[com.google.android.gms:play-services-base:18.5.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/1168e69e466f1be0d05f8b6ff7224dd2/transformed/play-services-base-18.5.0/AndroidManifest.xml:5:86-145
+103
+104        <meta-data
+104-->[com.google.android.gms:play-services-basement:18.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/3906dab6f29f4c0cf0d11b00c447d99b/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:9-122
+105            android:name="com.google.android.gms.version"
+105-->[com.google.android.gms:play-services-basement:18.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/3906dab6f29f4c0cf0d11b00c447d99b/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:20-65
+106            android:value="@integer/google_play_services_version" />
+106-->[com.google.android.gms:play-services-basement:18.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/3906dab6f29f4c0cf0d11b00c447d99b/transformed/play-services-basement-18.4.0/AndroidManifest.xml:6:66-119
+107
+108        <provider
+108-->[androidx.emoji2:emoji2:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e7d3d1679d39cdefa5fee21f06d671cd/transformed/emoji2-1.4.0/AndroidManifest.xml:24:9-32:20
+109            android:name="androidx.startup.InitializationProvider"
+109-->[androidx.emoji2:emoji2:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e7d3d1679d39cdefa5fee21f06d671cd/transformed/emoji2-1.4.0/AndroidManifest.xml:25:13-67
+110            android:authorities="com.inplaytech.nanobeaconthermostat.androidx-startup"
+110-->[androidx.emoji2:emoji2:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e7d3d1679d39cdefa5fee21f06d671cd/transformed/emoji2-1.4.0/AndroidManifest.xml:26:13-68
+111            android:exported="false" >
+111-->[androidx.emoji2:emoji2:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e7d3d1679d39cdefa5fee21f06d671cd/transformed/emoji2-1.4.0/AndroidManifest.xml:27:13-37
+112            <meta-data
+112-->[androidx.emoji2:emoji2:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e7d3d1679d39cdefa5fee21f06d671cd/transformed/emoji2-1.4.0/AndroidManifest.xml:29:13-31:52
+113                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+113-->[androidx.emoji2:emoji2:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e7d3d1679d39cdefa5fee21f06d671cd/transformed/emoji2-1.4.0/AndroidManifest.xml:30:17-75
+114                android:value="androidx.startup" />
+114-->[androidx.emoji2:emoji2:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/e7d3d1679d39cdefa5fee21f06d671cd/transformed/emoji2-1.4.0/AndroidManifest.xml:31:17-49
+115            <meta-data
+115-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/bc7d920bb58f4fdec454ad25ba373bba/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:29:13-31:52
+116                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+116-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/bc7d920bb58f4fdec454ad25ba373bba/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:30:17-78
+117                android:value="androidx.startup" />
+117-->[androidx.lifecycle:lifecycle-process:2.10.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/bc7d920bb58f4fdec454ad25ba373bba/transformed/lifecycle-process-2.10.0/AndroidManifest.xml:31:17-49
+118            <meta-data
+118-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:29:13-31:52
+119                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+119-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:30:17-85
+120                android:value="androidx.startup" />
+120-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:31:17-49
+121        </provider>
+122
+123        <service
+123-->[androidx.room:room-runtime:2.6.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/d0da1246659134682338199717fd772b/transformed/room-runtime-2.6.1/AndroidManifest.xml:24:9-28:63
+124            android:name="androidx.room.MultiInstanceInvalidationService"
+124-->[androidx.room:room-runtime:2.6.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/d0da1246659134682338199717fd772b/transformed/room-runtime-2.6.1/AndroidManifest.xml:25:13-74
+125            android:directBootAware="true"
+125-->[androidx.room:room-runtime:2.6.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/d0da1246659134682338199717fd772b/transformed/room-runtime-2.6.1/AndroidManifest.xml:26:13-43
+126            android:exported="false" />
+126-->[androidx.room:room-runtime:2.6.1] /Users/jasonwu/.gradle/caches/9.0.0/transforms/d0da1246659134682338199717fd772b/transformed/room-runtime-2.6.1/AndroidManifest.xml:27:13-37
+127
+128        <receiver
+128-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:34:9-52:20
+129            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+129-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:35:13-76
+130            android:directBootAware="false"
+130-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:36:13-44
+131            android:enabled="true"
+131-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:37:13-35
+132            android:exported="true"
+132-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:38:13-36
+133            android:permission="android.permission.DUMP" >
+133-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:39:13-57
+134            <intent-filter>
+134-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:40:13-42:29
+135                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+135-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:17-91
+135-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:41:25-88
+136            </intent-filter>
+137            <intent-filter>
+137-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:43:13-45:29
+138                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+138-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:17-85
+138-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:44:25-82
+139            </intent-filter>
+140            <intent-filter>
+140-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:46:13-48:29
+141                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+141-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:17-88
+141-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:47:25-85
+142            </intent-filter>
+143            <intent-filter>
+143-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:49:13-51:29
+144                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+144-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:17-95
+144-->[androidx.profileinstaller:profileinstaller:1.4.0] /Users/jasonwu/.gradle/caches/9.0.0/transforms/72f0768f5b53c250e9cb16facb293ef6/transformed/profileinstaller-1.4.0/AndroidManifest.xml:50:25-92
+145            </intent-filter>
+146        </receiver>
+147
+148        <service
+148-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:29:9-35:19
+149            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+149-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:30:13-103
+150            android:exported="false" >
+150-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:31:13-37
+151            <meta-data
+151-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:32:13-34:39
+152                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+152-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:33:17-94
+153                android:value="cct" />
+153-->[com.google.android.datatransport:transport-backend-cct:2.3.3] /Users/jasonwu/.gradle/caches/9.0.0/transforms/cbf3f1af2770761bde5f7b523a01d92a/transformed/transport-backend-cct-2.3.3/AndroidManifest.xml:34:17-36
+154        </service>
+155        <service
+155-->[com.google.android.datatransport:transport-runtime:2.2.6] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9552bf377e4bb059f429bc09005a75c9/transformed/transport-runtime-2.2.6/AndroidManifest.xml:26:9-30:19
+156            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+156-->[com.google.android.datatransport:transport-runtime:2.2.6] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9552bf377e4bb059f429bc09005a75c9/transformed/transport-runtime-2.2.6/AndroidManifest.xml:27:13-117
+157            android:exported="false"
+157-->[com.google.android.datatransport:transport-runtime:2.2.6] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9552bf377e4bb059f429bc09005a75c9/transformed/transport-runtime-2.2.6/AndroidManifest.xml:28:13-37
+158            android:permission="android.permission.BIND_JOB_SERVICE" >
+158-->[com.google.android.datatransport:transport-runtime:2.2.6] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9552bf377e4bb059f429bc09005a75c9/transformed/transport-runtime-2.2.6/AndroidManifest.xml:29:13-69
+159        </service>
+160
+161        <receiver
+161-->[com.google.android.datatransport:transport-runtime:2.2.6] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9552bf377e4bb059f429bc09005a75c9/transformed/transport-runtime-2.2.6/AndroidManifest.xml:32:9-34:40
+162            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+162-->[com.google.android.datatransport:transport-runtime:2.2.6] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9552bf377e4bb059f429bc09005a75c9/transformed/transport-runtime-2.2.6/AndroidManifest.xml:33:13-132
+163            android:exported="false" />
+163-->[com.google.android.datatransport:transport-runtime:2.2.6] /Users/jasonwu/.gradle/caches/9.0.0/transforms/9552bf377e4bb059f429bc09005a75c9/transformed/transport-runtime-2.2.6/AndroidManifest.xml:34:13-37
+164    </application>
+165
+166</manifest>

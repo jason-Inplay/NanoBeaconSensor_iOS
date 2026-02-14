@@ -14,8 +14,8 @@ Only the latest version of this app is supported with security updates.
 If you discover a security vulnerability, please report it responsibly.
 
 ### How to report
-- Email: **jason.wu@inplay-tech.com**
-- Subject: **Security Issue – NanoBeacon Thermostat**
+- Email: **contact@inplay-tech.com**
+- Subject: **Security Issue – NanoBeacon Sensor App**
 
 Please include:
 - A clear description of the issue

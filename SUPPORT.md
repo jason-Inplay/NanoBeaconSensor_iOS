@@ -1,6 +1,6 @@
-IN120 Thermostat – Support
+NanoBeacon Sensor App – Support
 
-Thank you for using IN120 Thermostat.
+Thank you for using NanoBeacon Sensor App.
 
 This app is designed to work with InPlay IN120–based wireless temperature sensor hardware. Below you’ll find answers to common questions and troubleshooting steps.
 
@@ -8,7 +8,7 @@ This app is designed to work with InPlay IN120–based wireless temperature sens
 
 Hardware Requirement
 
-IN120 Thermostat requires compatible IN120 temperature sensor hardware to display live data.
+NanoBeacon Sensor App requires compatible IN120 temperature sensor hardware to display live data.
 
 The app:
 	•	Scans nearby IN120 sensors using Bluetooth Low Energy (BLE) advertising
@@ -84,7 +84,7 @@ App Limitations
 
 Privacy
 
-IN120 Thermostat:
+NanoBeacon Sensor App:
 	•	Does not collect personal data
 	•	Does not transmit sensor data to servers
 	•	Stores settings locally on your device
@@ -97,7 +97,6 @@ Contact Support
 
 If you need help or want to report an issue, please contact:
 
-Jason Wu
 Email: support@inplay-tech.com (replace if needed)
 
 Please include:
@@ -112,4 +111,4 @@ About IN120
 
 IN120 is a BLE advertising-only wireless chip designed for ultra-low-power sensor applications.
 
-IN120 Thermostat is a companion app intended to demonstrate and monitor IN120-based temperature sensors.
+NanoBeacon Sensor App is a companion app intended to demonstrate and monitor IN120-based temperature sensors.

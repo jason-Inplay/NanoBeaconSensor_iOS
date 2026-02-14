@@ -1,0 +1,28 @@
+package com.inplaytech.nanobeaconthermostat.domain.model
+
+data class DeviceProfile(
+    val deviceKey: String,
+    val localName: String,
+    val customName: String = "",
+    val importAdvSetId: Int? = null,
+    val importCompanyId: Int? = null,
+    val importRemainingPrefixHex: String? = null,
+    val importExpectedMinLen: Int? = null,
+    val companyIdFilterEnabled: Boolean = true,
+    val companyIdValue: Int = 0x0505,
+    val localNameFilterEnabled: Boolean = false,
+    val localNameValue: String = "",
+    val tempDataOffset: Int = 1,
+    val tempDataLength: Int = 2,
+    val tempSlope: Float = 0.0078125f,
+    val tempOffset: Float = 0f,
+    val vccDataOffset: Int = 0,
+    val vccDataLength: Int = 1,
+    val vccScale: Float? = 0.03125f,
+    val gpioDataOffset: Int = -1,
+    val gpioDataLength: Int = 0,
+    val temperatureLittleEndian: Boolean = true,
+    val lowThresholdC: Float = 18.0f,
+    val highThresholdC: Float = 28.0f,
+    val unitPreference: TemperatureUnit = TemperatureUnit.C,
+)

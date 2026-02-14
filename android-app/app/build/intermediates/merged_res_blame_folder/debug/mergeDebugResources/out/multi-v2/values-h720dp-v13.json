@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.inplaytech.nanobeaconthermostat.app-mergeDebugResources-65:/values-h720dp-v13/values-h720dp-v13.xml",
+            "map": [
+                {
+                    "source": "/Users/jasonwu/.gradle/caches/9.0.0/transforms/f430dd308847ea644aaba9a5428989fa/transformed/appcompat-1.6.1/res/values-h720dp-v13/values-h720dp-v13.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "66",
+                        "endOffsets": "117"
+                    }
+                }
+            ]
+        }
+    ]
+}
