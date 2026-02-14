@@ -2,7 +2,7 @@ Terms of Use
 
 Last updated: February 2026
 
-These Terms of Use (“Terms”) govern your use of the NanoBeacon Sensor mobile application (the “App”), developed and provided by Jason Wu (“Developer”, “we”, “us”).
+These Terms of Use (“Terms”) govern your use of the NanoBeacon Sensor mobile application (the “App”), developed and provided by InPlay Inc (“Developer”, “we”, “us”).
 
 By downloading, installing, or using the App, you agree to be bound by these Terms. If you do not agree, do not use the App.
 
@@ -71,7 +71,7 @@ For details, see the Privacy Policy.
 
 6. Intellectual Property
 
-The App, including its design, code, text, and graphics, is owned by Jason Wu and is protected by applicable intellectual property laws.
+The App, including its design, code, text, and graphics, is owned by InPlay Inc and is protected by applicable intellectual property laws.
 
 You are granted a limited, non-exclusive, non-transferable license to use the App for personal or internal evaluation purposes.
 
