@@ -1,0 +1,642 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+CE0000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF08D6F02F40106D00636890 /* Assets.xcassets */; };
+CE0000000000000000000002 /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF08D6F32F40106D00636890 /* Media.xcassets */; };
+CE0000000000000000000003 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BF08D6F22F40106D00636890 /* LaunchScreen.storyboard */; };
+CE0000000000000000000101 /* DeviceProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6CD2F40106D00636890 /* DeviceProfile.swift */; };
+CE0000000000000000000102 /* DiscoveredDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6CE2F40106D00636890 /* DiscoveredDevice.swift */; };
+CE0000000000000000000103 /* LiveDeviceState.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6CF2F40106D00636890 /* LiveDeviceState.swift */; };
+CE0000000000000000000104 /* TemperatureLogRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D02F40106D00636890 /* TemperatureLogRecord.swift */; };
+CE0000000000000000000105 /* AddedSensorsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D22F40106D00636890 /* AddedSensorsStore.swift */; };
+CE0000000000000000000106 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D32F40106D00636890 /* AppSettings.swift */; };
+CE0000000000000000000107 /* BLEManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D42F40106D00636890 /* BLEManager.swift */; };
+CE0000000000000000000108 /* BLEParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D52F40106D00636890 /* BLEParser.swift */; };
+CE0000000000000000000109 /* BLEProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D62F40106D00636890 /* BLEProfile.swift */; };
+CE000000000000000000010A /* DeviceProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D72F40106D00636890 /* DeviceProfileStore.swift */; };
+CE000000000000000000010B /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D82F40106D00636890 /* NotificationManager.swift */; };
+CE000000000000000000010C /* TemperatureLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D92F40106D00636890 /* TemperatureLogStore.swift */; };
+CE000000000000000000010D /* ThresholdEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DA2F40106D00636890 /* ThresholdEvaluator.swift */; };
+CE000000000000000000010E /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DC2F40106D00636890 /* AppInfo.swift */; };
+CE000000000000000000010F /* StartupProfiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DD2F40106D00636890 /* StartupProfiler.swift */; };
+CE0000000000000000000110 /* DeviceListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DF2F40106D00636890 /* DeviceListViewModel.swift */; };
+CE0000000000000000000111 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E12F40106D00636890 /* AboutView.swift */; };
+CE0000000000000000000112 /* AddSensorFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E32F40106D00636890 /* AddSensorFlowView.swift */; };
+CE0000000000000000000113 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E42F40106D00636890 /* DashboardView.swift */; };
+CE0000000000000000000114 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E52F40106D00636890 /* DesignSystem.swift */; };
+CE0000000000000000000115 /* DeviceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E62F40106D00636890 /* DeviceDetailView.swift */; };
+CE0000000000000000000116 /* DeviceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E72F40106D00636890 /* DeviceListView.swift */; };
+CE0000000000000000000117 /* DeviceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E82F40106D00636890 /* DeviceSettingsView.swift */; };
+CE0000000000000000000118 /* FullScreenRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E92F40106D00636890 /* FullScreenRootView.swift */; };
+CE0000000000000000000119 /* HistoryChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EA2F40106D00636890 /* HistoryChartView.swift */; };
+CE000000000000000000011A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EB2F40106D00636890 /* OnboardingView.swift */; };
+CE000000000000000000011B /* RootFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EC2F40106D00636890 /* RootFlowView.swift */; };
+CE000000000000000000011C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6ED2F40106D00636890 /* SettingsView.swift */; };
+CE000000000000000000011D /* ThermostatDialDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EE2F40106D00636890 /* ThermostatDialDisplayView.swift */; };
+CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6F52F40106D00636890 /* NanoBeacon_ThermostatApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1B2C3D4E5F60718293A4C60 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F60718293A4B5C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B2C3D4E5F60718293A4B63;
+			remoteInfo = "NanoBeacon Sensor_iOS";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4E5F60718293A4B67 /* NanoBeacon Sensor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; path = "NanoBeacon Sensor.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F60718293A4C30 /* NanoBeacon ThermostatTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; path = "NanoBeacon ThermostatTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		BF08D6CD2F40106D00636890 /* DeviceProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceProfile.swift; sourceTree = "<group>"; };
+		BF08D6CE2F40106D00636890 /* DiscoveredDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiscoveredDevice.swift; sourceTree = "<group>"; };
+		BF08D6CF2F40106D00636890 /* LiveDeviceState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveDeviceState.swift; sourceTree = "<group>"; };
+		BF08D6D02F40106D00636890 /* TemperatureLogRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperatureLogRecord.swift; sourceTree = "<group>"; };
+		BF08D6D22F40106D00636890 /* AddedSensorsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddedSensorsStore.swift; sourceTree = "<group>"; };
+		BF08D6D32F40106D00636890 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		BF08D6D42F40106D00636890 /* BLEManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEManager.swift; sourceTree = "<group>"; };
+		BF08D6D52F40106D00636890 /* BLEParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEParser.swift; sourceTree = "<group>"; };
+		BF08D6D62F40106D00636890 /* BLEProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BLEProfile.swift; sourceTree = "<group>"; };
+		BF08D6D72F40106D00636890 /* DeviceProfileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceProfileStore.swift; sourceTree = "<group>"; };
+		BF08D6D82F40106D00636890 /* NotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationManager.swift; sourceTree = "<group>"; };
+		BF08D6D92F40106D00636890 /* TemperatureLogStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TemperatureLogStore.swift; sourceTree = "<group>"; };
+		BF08D6DA2F40106D00636890 /* ThresholdEvaluator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThresholdEvaluator.swift; sourceTree = "<group>"; };
+		BF08D6DC2F40106D00636890 /* AppInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppInfo.swift; sourceTree = "<group>"; };
+		BF08D6DD2F40106D00636890 /* StartupProfiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupProfiler.swift; sourceTree = "<group>"; };
+		BF08D6DF2F40106D00636890 /* DeviceListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceListViewModel.swift; sourceTree = "<group>"; };
+		BF08D6E12F40106D00636890 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		BF08D6E22F40106D00636890 /* AboutView 2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "AboutView 2.swift"; sourceTree = "<group>"; };
+		BF08D6E32F40106D00636890 /* AddSensorFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddSensorFlowView.swift; sourceTree = "<group>"; };
+		BF08D6E42F40106D00636890 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		BF08D6E52F40106D00636890 /* DesignSystem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesignSystem.swift; sourceTree = "<group>"; };
+		BF08D6E62F40106D00636890 /* DeviceDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDetailView.swift; sourceTree = "<group>"; };
+		BF08D6E72F40106D00636890 /* DeviceListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceListView.swift; sourceTree = "<group>"; };
+		BF08D6E82F40106D00636890 /* DeviceSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceSettingsView.swift; sourceTree = "<group>"; };
+		BF08D6E92F40106D00636890 /* FullScreenRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenRootView.swift; sourceTree = "<group>"; };
+		BF08D6EA2F40106D00636890 /* HistoryChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryChartView.swift; sourceTree = "<group>"; };
+		BF08D6EB2F40106D00636890 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		BF08D6EC2F40106D00636890 /* RootFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootFlowView.swift; sourceTree = "<group>"; };
+		BF08D6ED2F40106D00636890 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BF08D6EE2F40106D00636890 /* ThermostatDialDisplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThermostatDialDisplayView.swift; sourceTree = "<group>"; };
+		BF08D6F02F40106D00636890 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		BF08D6F12F40106D00636890 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; name = Info.plist; path = "NanoBeacon Sensor_iOS/Info.plist"; sourceTree = "<group>"; };
+		BF08D6F22F40106D00636890 /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		BF08D6F32F40106D00636890 /* Media.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Media.xcassets; sourceTree = "<group>"; };
+		BF08D6F42F40106D00636890 /* NanoBeacon Thermostat.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = "NanoBeacon Thermostat.entitlements"; sourceTree = "<group>"; };
+		BF08D6F52F40106D00636890 /* NanoBeacon_ThermostatApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NanoBeacon_ThermostatApp.swift; sourceTree = "<group>"; };
+		BF08D6F62F40106D00636890 /* StartupProfiler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartupProfiler.swift; sourceTree = "<group>"; };
+		BF08D6F82F40107600636890 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		BF08D6F92F40107600636890 /* LogThrottlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogThrottlerTests.swift; sourceTree = "<group>"; };
+		BF08D6FA2F40107600636890 /* ParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParsingTests.swift; sourceTree = "<group>"; };
+		BF08D6FB2F40107600636890 /* ThresholdTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThresholdTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D4E5F60718293A4B66 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F60718293A4C12 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1B2C3D4E5F60718293A4B5D = {
+			isa = PBXGroup;
+			children = (
+				BF4FCE7A2F3860A800CE9271 /* Frameworks */,
+				A1B2C3D4E5F60718293A4B5E /* Products */,
+				BF08D6F72F40106D00636890 /* NanoBeacon Sensor */,
+				BF08D6FC2F40107600636890 /* NanoBeacon ThermostatTests */,
+			);
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F60718293A4B5E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F60718293A4B67 /* NanoBeacon Sensor.app */,
+				A1B2C3D4E5F60718293A4C30 /* NanoBeacon ThermostatTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		BF08D6D12F40106D00636890 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BF08D6CD2F40106D00636890 /* DeviceProfile.swift */,
+				BF08D6CE2F40106D00636890 /* DiscoveredDevice.swift */,
+				BF08D6CF2F40106D00636890 /* LiveDeviceState.swift */,
+				BF08D6D02F40106D00636890 /* TemperatureLogRecord.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		BF08D6DB2F40106D00636890 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BF08D6D22F40106D00636890 /* AddedSensorsStore.swift */,
+				BF08D6D32F40106D00636890 /* AppSettings.swift */,
+				BF08D6D42F40106D00636890 /* BLEManager.swift */,
+				BF08D6D52F40106D00636890 /* BLEParser.swift */,
+				BF08D6D62F40106D00636890 /* BLEProfile.swift */,
+				BF08D6D72F40106D00636890 /* DeviceProfileStore.swift */,
+				BF08D6D82F40106D00636890 /* NotificationManager.swift */,
+				BF08D6D92F40106D00636890 /* TemperatureLogStore.swift */,
+				BF08D6DA2F40106D00636890 /* ThresholdEvaluator.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		BF08D6DE2F40106D00636890 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				BF08D6DC2F40106D00636890 /* AppInfo.swift */,
+				BF08D6DD2F40106D00636890 /* StartupProfiler.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		BF08D6E02F40106D00636890 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				BF08D6DF2F40106D00636890 /* DeviceListViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		BF08D6EF2F40106D00636890 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BF08D6E12F40106D00636890 /* AboutView.swift */,
+				BF08D6E22F40106D00636890 /* AboutView 2.swift */,
+				BF08D6E32F40106D00636890 /* AddSensorFlowView.swift */,
+				BF08D6E42F40106D00636890 /* DashboardView.swift */,
+				BF08D6E52F40106D00636890 /* DesignSystem.swift */,
+				BF08D6E62F40106D00636890 /* DeviceDetailView.swift */,
+				BF08D6E72F40106D00636890 /* DeviceListView.swift */,
+				BF08D6E82F40106D00636890 /* DeviceSettingsView.swift */,
+				BF08D6E92F40106D00636890 /* FullScreenRootView.swift */,
+				BF08D6EA2F40106D00636890 /* HistoryChartView.swift */,
+				BF08D6EB2F40106D00636890 /* OnboardingView.swift */,
+				BF08D6EC2F40106D00636890 /* RootFlowView.swift */,
+				BF08D6ED2F40106D00636890 /* SettingsView.swift */,
+				BF08D6EE2F40106D00636890 /* ThermostatDialDisplayView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		BF08D6F72F40106D00636890 /* NanoBeacon Sensor */ = {
+			isa = PBXGroup;
+			children = (
+				BF08D6D12F40106D00636890 /* Models */,
+				BF08D6DB2F40106D00636890 /* Services */,
+				BF08D6DE2F40106D00636890 /* Utilities */,
+				BF08D6E02F40106D00636890 /* ViewModels */,
+				BF08D6EF2F40106D00636890 /* Views */,
+				BF08D6F02F40106D00636890 /* Assets.xcassets */,
+				BF08D6F12F40106D00636890 /* Info.plist */,
+				BF08D6F22F40106D00636890 /* LaunchScreen.storyboard */,
+				BF08D6F32F40106D00636890 /* Media.xcassets */,
+				BF08D6F42F40106D00636890 /* NanoBeacon Thermostat.entitlements */,
+				BF08D6F52F40106D00636890 /* NanoBeacon_ThermostatApp.swift */,
+				BF08D6F62F40106D00636890 /* StartupProfiler.swift */,
+			);
+			path = "NanoBeacon Sensor_iOS";
+			sourceTree = "<group>";
+		};
+		BF08D6FC2F40107600636890 /* NanoBeacon ThermostatTests */ = {
+			isa = PBXGroup;
+			children = (
+				BF08D6F82F40107600636890 /* Info.plist */,
+				BF08D6F92F40107600636890 /* LogThrottlerTests.swift */,
+				BF08D6FA2F40107600636890 /* ParsingTests.swift */,
+				BF08D6FB2F40107600636890 /* ThresholdTests.swift */,
+			);
+			path = "NanoBeacon ThermostatTests";
+			sourceTree = "<group>";
+		};
+		BF4FCE7A2F3860A800CE9271 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B2C3D4E5F60718293A4B63 /* NanoBeacon Sensor_iOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F60718293A4B74 /* Build configuration list for PBXNativeTarget "NanoBeacon Sensor_iOS" */;
+			buildPhases = (
+				A1B2C3D4E5F60718293A4B64 /* Sources */,
+				CE0000000000000000000201 /* Resources */,
+				A1B2C3D4E5F60718293A4B66 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "NanoBeacon Sensor_iOS";
+			productName = "NanoBeacon Sensor";
+			productReference = A1B2C3D4E5F60718293A4B67 /* NanoBeacon Sensor.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1B2C3D4E5F60718293A4C10 /* NanoBeacon Sensor_IOS_Test */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F60718293A4C20 /* Build configuration list for PBXNativeTarget "NanoBeacon Sensor_IOS_Test" */;
+			buildPhases = (
+				A1B2C3D4E5F60718293A4C11 /* Sources */,
+				A1B2C3D4E5F60718293A4C13 /* Resources */,
+				A1B2C3D4E5F60718293A4C12 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1B2C3D4E5F60718293A4C61 /* PBXTargetDependency */,
+			);
+			name = "NanoBeacon Sensor_IOS_Test";
+			productName = "NanoBeacon ThermostatTests";
+			productReference = A1B2C3D4E5F60718293A4C30 /* NanoBeacon ThermostatTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B2C3D4E5F60718293A4B5C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 2620;
+				TargetAttributes = {
+					A1B2C3D4E5F60718293A4B63 = {
+						CreatedOnToolsVersion = 15.0;
+						SystemCapabilities = {
+							com.apple.BackgroundModes = {
+								enabled = 1;
+							};
+							com.apple.Push = {
+								enabled = 1;
+							};
+						};
+					};
+				};
+			};
+			buildConfigurationList = A1B2C3D4E5F60718293A4B73 /* Build configuration list for PBXProject "NanoBeacon Sensor_iOS" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A1B2C3D4E5F60718293A4B5D;
+			productRefGroup = A1B2C3D4E5F60718293A4B5E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B2C3D4E5F60718293A4B63 /* NanoBeacon Sensor_iOS */,
+				A1B2C3D4E5F60718293A4C10 /* NanoBeacon Sensor_IOS_Test */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		CE0000000000000000000201 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE0000000000000000000001 /* Assets.xcassets in Resources */,
+				CE0000000000000000000002 /* Media.xcassets in Resources */,
+				CE0000000000000000000003 /* LaunchScreen.storyboard in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F60718293A4C13 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D4E5F60718293A4B64 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE0000000000000000000101 /* DeviceProfile.swift in Sources */,
+				CE0000000000000000000102 /* DiscoveredDevice.swift in Sources */,
+				CE0000000000000000000103 /* LiveDeviceState.swift in Sources */,
+				CE0000000000000000000104 /* TemperatureLogRecord.swift in Sources */,
+				CE0000000000000000000105 /* AddedSensorsStore.swift in Sources */,
+				CE0000000000000000000106 /* AppSettings.swift in Sources */,
+				CE0000000000000000000107 /* BLEManager.swift in Sources */,
+				CE0000000000000000000108 /* BLEParser.swift in Sources */,
+				CE0000000000000000000109 /* BLEProfile.swift in Sources */,
+				CE000000000000000000010A /* DeviceProfileStore.swift in Sources */,
+				CE000000000000000000010B /* NotificationManager.swift in Sources */,
+				CE000000000000000000010C /* TemperatureLogStore.swift in Sources */,
+				CE000000000000000000010D /* ThresholdEvaluator.swift in Sources */,
+				CE000000000000000000010E /* AppInfo.swift in Sources */,
+				CE000000000000000000010F /* StartupProfiler.swift in Sources */,
+				CE0000000000000000000110 /* DeviceListViewModel.swift in Sources */,
+				CE0000000000000000000111 /* AboutView.swift in Sources */,
+				CE0000000000000000000112 /* AddSensorFlowView.swift in Sources */,
+				CE0000000000000000000113 /* DashboardView.swift in Sources */,
+				CE0000000000000000000114 /* DesignSystem.swift in Sources */,
+				CE0000000000000000000115 /* DeviceDetailView.swift in Sources */,
+				CE0000000000000000000116 /* DeviceListView.swift in Sources */,
+				CE0000000000000000000117 /* DeviceSettingsView.swift in Sources */,
+				CE0000000000000000000118 /* FullScreenRootView.swift in Sources */,
+				CE0000000000000000000119 /* HistoryChartView.swift in Sources */,
+				CE000000000000000000011A /* OnboardingView.swift in Sources */,
+				CE000000000000000000011B /* RootFlowView.swift in Sources */,
+				CE000000000000000000011C /* SettingsView.swift in Sources */,
+				CE000000000000000000011D /* ThermostatDialDisplayView.swift in Sources */,
+				CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F60718293A4C11 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1B2C3D4E5F60718293A4C61 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B2C3D4E5F60718293A4B63 /* NanoBeacon Sensor_iOS */;
+			targetProxy = A1B2C3D4E5F60718293A4C60 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A1B2C3D4E5F60718293A4B75 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_VERSION = com.apple.compilers.llvm.clang.1_0;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F60718293A4B76 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F60718293A4B77 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = K2D6939TRV;
+				INFOPLIST_FILE = "NanoBeacon Sensor_iOS/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "NanoBeacon Sensor_iOS ";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_UIDeviceFamily = 1;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.01;
+				MACH_O_TYPE = mh_execute;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconSensor;
+				PRODUCT_NAME = "NanoBeacon Sensor";
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				WRAPPER_EXTENSION = app;
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F60718293A4B78 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = "";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 5;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = K2D6939TRV;
+				INFOPLIST_FILE = "NanoBeacon Sensor_iOS/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "NanoBeacon Sensor_iOS";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_UIDeviceFamily = 1;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.01;
+				MACH_O_TYPE = mh_execute;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconSensor;
+				PRODUCT_NAME = "NanoBeacon Sensor";
+				SKIP_INSTALL = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				WRAPPER_EXTENSION = app;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F60718293A4C21 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = "NanoBeacon ThermostatTests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.01;
+				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconthermostatTests;
+				PRODUCT_NAME = "NanoBeacon ThermostatTests";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NanoBeacon Sensor.app/NanoBeacon Sensor";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F60718293A4C22 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEVELOPMENT_TEAM = "";
+				INFOPLIST_FILE = "NanoBeacon ThermostatTests/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.01;
+				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconthermostatTests;
+				PRODUCT_NAME = "NanoBeacon ThermostatTests";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NanoBeacon Sensor.app/NanoBeacon Sensor";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B2C3D4E5F60718293A4B73 /* Build configuration list for PBXProject "NanoBeacon Sensor_iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F60718293A4B75 /* Debug */,
+				A1B2C3D4E5F60718293A4B76 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A1B2C3D4E5F60718293A4B74 /* Build configuration list for PBXNativeTarget "NanoBeacon Sensor_iOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F60718293A4B77 /* Debug */,
+				A1B2C3D4E5F60718293A4B78 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A1B2C3D4E5F60718293A4C20 /* Build configuration list for PBXNativeTarget "NanoBeacon Sensor_IOS_Test" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F60718293A4C21 /* Debug */,
+				A1B2C3D4E5F60718293A4C22 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1B2C3D4E5F60718293A4B5C /* Project object */;
+}

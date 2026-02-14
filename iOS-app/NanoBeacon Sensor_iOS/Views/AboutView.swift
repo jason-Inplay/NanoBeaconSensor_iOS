@@ -69,15 +69,27 @@ struct AboutView: View {
 struct AboutView_Previews: PreviewProvider {
     static var previews: some View {
         Group {
-            NavigationStack {
-                AboutView()
-            }
-            .preferredColorScheme(.light)
+            if #available(iOS 16.0, *) {
+                NavigationStack {
+                    AboutView()
+                }
+                .preferredColorScheme(.light)
 
-            NavigationStack {
-                AboutView()
+                NavigationStack {
+                    AboutView()
+                }
+                .preferredColorScheme(.dark)
+            } else {
+                NavigationView {
+                    AboutView()
+                }
+                .preferredColorScheme(.light)
+
+                NavigationView {
+                    AboutView()
+                }
+                .preferredColorScheme(.dark)
             }
-            .preferredColorScheme(.dark)
         }
     }
 }
