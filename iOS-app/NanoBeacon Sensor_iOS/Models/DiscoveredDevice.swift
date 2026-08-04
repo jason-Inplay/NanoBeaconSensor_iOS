@@ -26,6 +26,7 @@ struct DiscoveredDevice: Identifiable, Equatable, Hashable {
     var gpioLastUpdated: Date?
     var companyMatch: Bool?
     var manufacturerData: Data?
+    var filteredReason: String? = nil
 
     func hash(into hasher: inout Hasher) {
         hasher.combine(deviceKey)

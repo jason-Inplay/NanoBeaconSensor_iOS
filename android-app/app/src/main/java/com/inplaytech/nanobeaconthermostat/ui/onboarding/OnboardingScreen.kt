@@ -20,13 +20,13 @@ fun OnboardingScreen(onAddSensor: () -> Unit) {
         verticalArrangement = Arrangement.SpaceBetween,
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text("Set up your IN120 Temperature Sensor", style = MaterialTheme.typography.headlineMedium)
-            Text("Requires compatible InPlay IN120 sensor hardware.", style = MaterialTheme.typography.bodyLarge)
-            Text("Turn on Bluetooth and keep your sensor nearby.", style = MaterialTheme.typography.bodyLarge)
+            Text("Set up your IN120 LIVE Label", style = MaterialTheme.typography.headlineMedium)
+            Text("Requires compatible InPlay IN120 hardware.", style = MaterialTheme.typography.bodyLarge)
+            Text("Turn on Bluetooth and keep your label nearby.", style = MaterialTheme.typography.bodyLarge)
             Text("Connected means detected + receiving broadcasts (no pairing).", style = MaterialTheme.typography.bodyMedium)
         }
         Button(onClick = onAddSensor) {
-            Text("Add Sensor")
+            Text("Add Label")
         }
     }
 }

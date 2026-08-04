@@ -2,15 +2,15 @@ Privacy Policy
 
 Last updated: February 2026
 
-This Privacy Policy describes how NanoBeacon Sensor (“the App”) handles information.
+This Privacy Policy describes how NanoBeacon LIVE! (“the App”) handles information.
 
-NanoBeacon Sensor App is developed by InPlay Inc. and is designed to work with InPlay IN120-based wireless temperature sensor hardware.
+NanoBeacon LIVE! is developed by InPlay Inc. and is designed to work with compatible InPlay IN120-based BLE broadcast hardware.
 
 ⸻
 
 Information Collection and Use
 
-NanoBeacon Sensor App does not collect, store, transmit, or share any personal data.
+NanoBeacon LIVE! does not collect, store, transmit, or share any personal data.
 
 Specifically, the App:
 	•	Does not require user accounts or login
@@ -24,20 +24,20 @@ All processing happens locally on your device.
 
 Bluetooth Usage
 
-The App uses Bluetooth Low Energy (BLE) in scan-only (observer) mode to detect nearby IN120 temperature sensors.
+The App uses Bluetooth Low Energy (BLE) in scan-only (observer) mode to detect nearby IN120 broadcast devices and NanoBeacon labels.
 	•	The App does not pair with or connect to devices
 	•	BLE advertisement data (such as temperature and battery values) is processed locally
 	•	Bluetooth data is not stored remotely or shared
 
-Bluetooth access is required only to scan for compatible sensor broadcasts.
+Bluetooth access is required only to scan for compatible broadcasts.
 
 ⸻
 
 Data Storage
 
 The App may store the following information locally on your device only:
-	•	List of added sensors
-	•	Custom sensor names
+	•	List of added labels/devices
+	•	Custom display names
 	•	User-configured display settings (such as temperature unit)
 
 This data never leaves your device.
@@ -46,7 +46,7 @@ This data never leaves your device.
 
 Third-Party Services
 
-NanoBeacon Sensor App does not integrate with third-party services, analytics platforms, or advertising networks.
+NanoBeacon LIVE! does not integrate with third-party services, analytics platforms, or advertising networks.
 
 The App relies only on standard Apple iOS system frameworks.
 
@@ -54,7 +54,7 @@ The App relies only on standard Apple iOS system frameworks.
 
 Children’s Privacy
 
-NanoBeacon Sensor App does not knowingly collect personal information from anyone, including children under the age of 13.
+NanoBeacon LIVE! does not knowingly collect personal information from anyone, including children under the age of 13.
 
 ⸻
 
@@ -63,7 +63,7 @@ Security
 Because the App does not collect or transmit personal data, the risk of data exposure is minimal.
 
 Security concerns can be reported via our public security policy:
-https://github.com/InPlay-Jason-Personal/NanobeaconThermostat/blob/main/SECURITY.md
+https://github.com/jason-Inplay/NanoBeaconSensor_iOS/blob/main/SECURITY.md
 
 ⸻
 

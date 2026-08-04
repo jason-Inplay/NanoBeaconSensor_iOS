@@ -8,6 +8,7 @@ struct DeviceDetailView: View {
     @EnvironmentObject var bleManager: BLEObserverManager
     @EnvironmentObject var settings: AppSettings
     @EnvironmentObject var profileStore: DeviceProfileStore
+    @EnvironmentObject var addedStore: AddedSensorsStore
     @EnvironmentObject var logStore: TemperatureLogStore
 
     @State private var range: ChartRange = .hour
@@ -25,6 +26,24 @@ struct DeviceDetailView: View {
 
     private var liveState: LiveDeviceState? {
         bleManager.liveDevicesByKey[deviceKey]
+    }
+
+    private var savedSensor: SavedSensor? {
+        addedStore.sensor(for: deviceKey)
+    }
+
+    private var iconVisual: NanoBeaconSensorVisual {
+        NanoBeaconSensorVisualResolver.resolve(
+            profile: profile,
+            savedSensor: savedSensor,
+            hasTemperature: temperatureSupported,
+            hasVcc: (profile?.vccDataLength ?? 0) > 0 || liveState?.batteryVoltage != nil,
+            hasGpio: (profile?.gpioDataLength ?? 0) > 0 || liveState?.gpioStateHigh != nil,
+            gpioHigh: liveState?.gpioStateHigh == true,
+            hasLogging: profile?.importAdvSetId != nil && temperatureSupported,
+            isRecentlySeen: device?.isConnected == true,
+            isConfigured: profile != nil
+        )
     }
 
     var body: some View {
@@ -67,41 +86,48 @@ struct DeviceDetailView: View {
         }
     }
 
-    private var headerSection: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 10) {
-                Image("AppIconImage")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 28, height: 28)
-                    .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
-                    .shadow(color: AppStyle.shadow, radius: 4, x: 0, y: 2)
+private var headerSection: some View {
+    Card {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top, spacing: 14) {
+                NanoBeaconSensorIconView(visual: iconVisual, size: 68)
 
-                Text(device?.displayName ?? "Unknown")
-                    .font(.system(size: 28, weight: .semibold, design: .rounded))
-                    .foregroundColor(AppStyle.primaryText)
-            }
-            Text(subtitleText)
-                .font(.caption)
-                .foregroundColor(AppStyle.secondaryText)
-
-            HStack(spacing: 8) {
-                StatusPill(text: statusText, color: statusColor)
-                if let lastSeen = device?.lastSeen {
-                    let seconds = Int(Date().timeIntervalSince(lastSeen))
-                    StatusPill(text: "Last seen \(seconds)s ago", color: AppStyle.secondaryText)
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(device?.displayName ?? "Unknown")
+                        .font(.system(size: 28, weight: .semibold, design: .rounded))
+                        .foregroundColor(AppStyle.primaryText)
+                    Text(subtitleText)
+                        .font(.caption)
+                        .foregroundColor(AppStyle.secondaryText)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
+
+            if let lastSeen = device?.lastSeen {
+                let seconds = Int(Date().timeIntervalSince(lastSeen))
+                StatusPill(text: "Last seen \(seconds)s ago", color: AppStyle.secondaryText)
+            }
+
+            if !metadataChips.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(metadataChips, id: \.text) { chip in
+                            detailChip(text: chip.text, tint: chip.tint)
+                        }
+                    }
+                }
+            }
+
             if liveState?.companyMatch == false {
-                Text("Company ID unverified (expected 0x0505, parsing still applied).")
+                Text("Company ID mismatch (parsing still applied).")
                     .font(.caption)
                     .foregroundColor(AppStyle.warning)
             }
-            Text("Connected means a matched BLE sensor is receiving broadcast data (no pairing).")
-                .font(.caption)
-                .foregroundColor(AppStyle.secondaryText)
+
         }
     }
+}
 
     private var dialSection: some View {
         Card {
@@ -240,11 +266,23 @@ struct DeviceDetailView: View {
                         .buttonStyle(.borderedProminent)
                     }
                     if showAdvertisementData {
-                        row("MAC", device?.mac ?? mac ?? "—")
+                        if let expectedBd = savedSensor?.expectedBdAddress, !expectedBd.isEmpty {
+                            row("Expected BD Address", expectedBd)
+                        }
+                        row("Advertised Device ID", device?.mac ?? mac ?? "—")
+                        Text("Derived from advertisement payload (not the real Bluetooth address)")
+                            .font(.caption2)
+                            .foregroundColor(AppStyle.secondaryText)
+                            .frame(maxWidth: .infinity, alignment: .leading)
                         let companyText = formattedCompanyIds
                         row("Company IDs", companyText.isEmpty ? "—" : companyText)
                         row("RAW payload", (device?.rawAdvHex?.isEmpty == false ? device?.rawAdvHex : nil) ?? "—")
                         row("Last updated", device?.lastSeen.formatted(date: .omitted, time: .standard) ?? "—")
+                        #if DEBUG
+                        if let endianness = savedSensor?.bdMatchEndianness {
+                            row("BD Match Endianness", endianness == .normal ? "normal" : "reversed")
+                        }
+                        #endif
                     }
                 }
             }
@@ -303,6 +341,50 @@ struct DeviceDetailView: View {
         }
     }
 
+private var recognitionLabel: NanoBeaconRecognitionLabel {
+    NanoBeaconRecognitionResolver.resolve(
+        profile: profile,
+        savedSensor: savedSensor,
+        isConfigured: profile != nil || savedSensor != nil
+    )
+}
+
+private struct DetailHeaderChip {
+    let text: String
+    let tint: Color
+}
+
+private var metadataChips: [DetailHeaderChip] {
+    var chips: [DetailHeaderChip] = [DetailHeaderChip(text: recognitionLabel.text, tint: recognitionLabel.tint)]
+    if savedSensor?.isBDProvisioned == true {
+        chips.append(DetailHeaderChip(text: "Linked via QR", tint: Color(red: 0.13, green: 0.60, blue: 0.68)))
+    }
+    if let profile, let advSet = profile.importAdvSetId {
+        chips.append(DetailHeaderChip(text: "Profile Applied • AdvSet \(advSet)", tint: AppStyle.accent))
+    } else if let savedSensor {
+        let file = savedSensor.configFileName.trimmingCharacters(in: .whitespacesAndNewlines)
+        let lowered = file.lowercased()
+        if !file.isEmpty, lowered != "manual", lowered != "legacy", lowered != "qr" {
+            chips.append(DetailHeaderChip(text: file, tint: AppStyle.accent))
+        }
+    }
+    if let companyId = liveState?.companyId ?? device?.companyId {
+        chips.append(DetailHeaderChip(text: String(format: "Company 0x%04X", companyId), tint: AppStyle.secondaryText))
+    }
+    return chips
+}
+
+@ViewBuilder
+private func detailChip(text: String, tint: Color) -> some View {
+    Text(text)
+        .font(.caption.weight(.semibold))
+        .foregroundColor(tint)
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+        .background(tint.opacity(0.10))
+        .clipShape(Capsule())
+}
+
     private var statusText: String {
         if isConnected {
             return "Connected"
@@ -357,7 +439,7 @@ struct DeviceDetailView: View {
 
     private var isConnected: Bool {
         guard let liveState else { return false }
-        return liveState.companyMatch && Date().timeIntervalSince(liveState.lastSeen) <= 10
+        return liveState.companyMatch && Date().timeIntervalSince(liveState.lastSeen) <= NanoBeaconFreshness.recentlySeenInterval
     }
 
     private var subtitleText: String {
@@ -397,12 +479,15 @@ struct DeviceDetailView: View {
     }
 
     private var advertisementCopyText: String {
-        [
-            "MAC: \(device?.mac ?? mac ?? "—")",
+        ([savedSensor?.expectedBdAddress].compactMap { value in
+            guard let value, !value.isEmpty else { return nil }
+            return "Expected BD Address: \(value)"
+        } + [
+            "Advertised Device ID: \(device?.mac ?? mac ?? "—")",
             "Company IDs: \(formattedCompanyIds.isEmpty ? "—" : formattedCompanyIds)",
             "RAW payload: \((device?.rawAdvHex?.isEmpty == false ? device?.rawAdvHex : nil) ?? "—")",
             "Last updated: \(device?.lastSeen.formatted(date: .omitted, time: .standard) ?? "—")"
-        ].joined(separator: "\n")
+        ]).joined(separator: "\n")
     }
 }
 

@@ -132,7 +132,7 @@ fun AddByQrScreen(viewModel: AddByQrViewModel, onDone: () -> Unit, onAdded: (Str
             Card {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text("No BD match found nearby after scan window.")
-                    Text("Keep sensor broadcasting and move closer, then retry.")
+                    Text("Keep the label broadcasting and move closer, then retry.")
                 }
             }
         }
@@ -144,7 +144,7 @@ fun AddByQrScreen(viewModel: AddByQrViewModel, onDone: () -> Unit, onAdded: (Str
             },
             enabled = state.normalizedBd != null,
         ) {
-            Text("Add Sensor")
+            Text("Add Label")
         }
     }
     }

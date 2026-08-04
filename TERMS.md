@@ -2,7 +2,7 @@ Terms of Use
 
 Last updated: February 2026
 
-These Terms of Use (“Terms”) govern your use of the NanoBeacon Sensor mobile application (the “App”), developed and provided by InPlay Inc (“Developer”, “we”, “us”).
+These Terms of Use (“Terms”) govern your use of the NanoBeacon LIVE! mobile application (the “App”), developed and provided by InPlay Inc (“Developer”, “we”, “us”).
 
 By downloading, installing, or using the App, you agree to be bound by these Terms. If you do not agree, do not use the App.
 
@@ -10,22 +10,22 @@ By downloading, installing, or using the App, you agree to be bound by these Ter
 
 1. Description of the App
 
-NanoBeacon Sensor App is a companion application designed for use with InPlay IN120 compatible wireless temperature sensor hardware.
+NanoBeacon LIVE! is a companion application designed for use with compatible InPlay IN120 BLE broadcast hardware and NanoBeacon labels.
 
 The App:
-	•	Scans for nearby IN120 sensors using Bluetooth Low Energy (BLE) advertising packets
+	•	Scans for nearby IN120 devices using Bluetooth Low Energy (BLE) advertising packets
 	•	Displays temperature and battery data broadcast by compatible devices
 	•	Operates in BLE observer (scan-only) mode
 	•	Does not establish a traditional BLE GATT connection with sensors
 
-The App requires compatible IN120 hardware to provide live temperature data.
+The App requires compatible IN120 hardware to provide live broadcast data.
 
 ⸻
 
 2. Hardware Requirement
 
 Live sensor readings are only available when:
-	•	An IN120-compatible temperature sensor is powered on and nearby
+	•	A compatible IN120 device is powered on and nearby
 	•	Bluetooth is enabled on your iOS device
 	•	Required Bluetooth permissions are granted
 
@@ -48,7 +48,7 @@ You agree not to:
 ⸻
 
 4. Data and Accuracy Disclaimer
-	•	Temperature and battery data are broadcast by external hardware devices
+	•	Temperature, power, and other payload data are broadcast by external hardware devices
 	•	The App displays data as received, without modification or validation
 	•	The App is provided for informational and demonstration purposes only
 	•	The App is not intended for medical, safety-critical, or regulatory use
@@ -62,7 +62,7 @@ We make no guarantees regarding data accuracy, availability, or update frequency
 The App:
 	•	Does not require user accounts
 	•	Does not collect personally identifiable information
-	•	Stores saved sensors and preferences locally on your device
+	•	Stores saved labels/devices and preferences locally on your device
 	•	Does not transmit sensor data to external servers
 
 For details, see the Privacy Policy.

@@ -28,7 +28,7 @@ fun AddSensorEntryScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Add Sensor") },
+                title = { Text("Add Label") },
                 actions = { TextButton(onClick = onDone) { Text("Done") } },
             )
         }
@@ -41,7 +41,7 @@ fun AddSensorEntryScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Text(
-                "Choose how to add your sensor.",
+                "Choose how to add your label.",
                 style = MaterialTheme.typography.bodyLarge,
             )
             Button(onClick = onScanQr, modifier = Modifier.fillMaxWidth()) {

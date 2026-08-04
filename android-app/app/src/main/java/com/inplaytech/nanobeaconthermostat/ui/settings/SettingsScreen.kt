@@ -56,7 +56,7 @@ fun SettingsScreen(
         item {
             Card {
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("IN120 sensors broadcast temperature via BLE advertisements (Tx-only). The app does not pair or connect.")
+                    Text("IN120 labels broadcast data via BLE advertisements (Tx-only). The app does not pair or connect.")
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Text("Scan enabled")
                         Switch(checked = uiState.prefs.scanEnabled, onCheckedChange = viewModel::setScanEnabled)

@@ -71,6 +71,13 @@ struct SettingsView: View {
                                 .onSubmit {
                                     applyCompanyId()
                                 }
+                                .onChange(of: companyIdInput) { newValue in
+                                    guard let parsed = AppSettings.parseCompanyIdInput(newValue) else { return }
+                                    if settings.snapshot.manufacturerCompanyId != parsed {
+                                        settings.snapshot.manufacturerCompanyId = parsed
+                                        companyIdError = nil
+                                    }
+                                }
                         }
                         Button("Apply Company ID") {
                             applyCompanyId()
@@ -80,6 +87,14 @@ struct SettingsView: View {
                             .font(.caption)
                             .foregroundColor(AppStyle.secondaryText)
                         Text("Example: 0x0505 (InPlay)")
+                            .font(.caption2)
+                            .foregroundColor(AppStyle.secondaryText)
+
+                        Toggle("Bypass all filters (Debug)", isOn: Binding(
+                            get: { settings.snapshot.debugBypassAllFilters },
+                            set: { settings.snapshot.debugBypassAllFilters = $0 }
+                        ))
+                        Text("Debug only: include all discovered advertisements and mark filtered reasons.")
                             .font(.caption2)
                             .foregroundColor(AppStyle.secondaryText)
                         if let companyIdError {
@@ -187,6 +202,9 @@ struct SettingsView: View {
         .navigationTitle("App Settings")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
+#if DEBUG
+            print("AppSettings instance (SettingsView):", ObjectIdentifier(settings))
+#endif
             notificationManager.refreshAuthorizationStatus()
             companyIdInput = AppSettings.companyIdHexString(settings.snapshot.manufacturerCompanyId)
             bdOffsetInput = settings.snapshot.bdAddressOffsetFromCompanyId.map(String.init) ?? ""
@@ -412,7 +430,7 @@ final class ConfigAssignViewModel: ObservableObject {
     private var lastSignalSortUpdate: Date = .distantPast
     private var lastNow: Date = Date()
 
-    init(parsed: IN120CfgParseResult, expectedCompanyId: UInt16, recentWindowSeconds: TimeInterval = 10) {
+    init(parsed: IN120CfgParseResult, expectedCompanyId: UInt16, recentWindowSeconds: TimeInterval = NanoBeaconFreshness.recentlySeenInterval) {
         self.parsed = parsed
         self.expectedCompanyId = expectedCompanyId
         let cfgIds = Set(parsed.advProfiles.map(\.companyId))
@@ -707,14 +725,26 @@ private struct ConfigImportPreviewView: View {
                 } else {
                     ForEach(viewModel.candidates) { candidate in
                         HStack(alignment: .top, spacing: 12) {
+                            NanoBeaconSensorIconView(visual: candidateVisual(candidate), size: 44)
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(candidate.identity)
                                     .font(.headline)
-                                Text(candidate.displayName)
-                                    .font(.caption)
-                                    .foregroundColor(AppStyle.secondaryText)
+                                    .lineLimit(2)
+                                HStack(spacing: 6) {
+                                    Text(candidate.displayName)
+                                        .font(.caption)
+                                        .foregroundColor(AppStyle.secondaryText)
+                                        .lineLimit(1)
+                                    Text(NanoBeaconRecognitionLabel.profileApplied.text)
+                                        .font(.caption2.weight(.semibold))
+                                        .foregroundColor(NanoBeaconRecognitionLabel.profileApplied.tint)
+                                        .padding(.horizontal, 6)
+                                        .padding(.vertical, 3)
+                                        .background(NanoBeaconRecognitionLabel.profileApplied.tint.opacity(0.10))
+                                        .clipShape(Capsule())
+                                }
                                 HStack(spacing: 10) {
-                                    Text("RSSI \(candidate.rssi)")
+                                    Text(candidate.rssi <= -127 ? "RSSI —" : "RSSI \(candidate.rssi)")
                                     Text("Seen \(candidate.lastSeenSeconds)s")
                                     if draft.parsed.temperatureSpec != nil {
                                         Text("T \(tempText(candidate.temperatureC))")
@@ -750,7 +780,11 @@ private struct ConfigImportPreviewView: View {
             }
         }
         .onAppear {
+            bleManager.beginQRDiscoverySession()
             viewModel.updateDevices(bleManager.qrDevicesSnapshot)
+        }
+        .onDisappear {
+            bleManager.endQRDiscoverySession()
         }
         .onReceive(bleManager.$qrDevicesSnapshot) { snapshot in
             viewModel.updateDevices(snapshot)
@@ -818,5 +852,34 @@ private struct ConfigImportPreviewView: View {
     private func gpioText(_ value: Bool?) -> String {
         guard let value else { return "—" }
         return value ? "HIGH" : "LOW"
+    }
+
+    private func candidateVisual(_ candidate: AssignDeviceCandidate) -> NanoBeaconSensorVisual {
+        NanoBeaconSensorVisualResolver.resolve(
+            profile: nil,
+            savedSensor: SavedSensor(
+                id: candidate.id,
+                expectedLocalName: candidate.identity,
+                displayName: nil,
+                configFileName: draft.fileName,
+                expectedBdAddress: nil,
+                isBDProvisioned: false,
+                bdMatchEndianness: nil,
+                tempOffset: draft.parsed.temperatureSpec?.offset,
+                tempLen: draft.parsed.temperatureSpec?.length,
+                vccOffset: draft.parsed.vccSpec?.offset,
+                vccLen: draft.parsed.vccSpec?.length,
+                gpioOffset: draft.parsed.gpioSpec?.offset,
+                gpioLen: draft.parsed.gpioSpec?.length,
+                createdAt: Date()
+            ),
+            hasTemperature: draft.parsed.temperatureSpec != nil,
+            hasVcc: draft.parsed.vccSpec != nil,
+            hasGpio: draft.parsed.gpioSpec != nil,
+            gpioHigh: candidate.gpioStateHigh == true,
+            hasLogging: false,
+            isRecentlySeen: candidate.lastSeenSeconds <= Int(NanoBeaconFreshness.recentlySeenInterval),
+            isConfigured: true
+        )
     }
 }

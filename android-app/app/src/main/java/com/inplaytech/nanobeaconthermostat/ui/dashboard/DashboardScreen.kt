@@ -48,7 +48,7 @@ fun DashboardScreen(
     Scaffold(
         floatingActionButton = {
             FloatingActionButton(onClick = onAddSensor) {
-                Icon(Icons.Filled.Add, contentDescription = "Add Sensor")
+                Icon(Icons.Filled.Add, contentDescription = "Add Label")
             }
         }
     ) { innerPadding ->
@@ -60,7 +60,7 @@ fun DashboardScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Column {
-                Text("My NanoBeacon Sensors", style = MaterialTheme.typography.headlineSmall)
+                Text("NanoBeacon LIVE!", style = MaterialTheme.typography.headlineSmall)
                 Text("Connected means detected + receiving broadcasts.", style = MaterialTheme.typography.bodySmall)
             }
             Row {
@@ -75,9 +75,9 @@ fun DashboardScreen(
                 Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         if (uiState.bluetoothState == BluetoothState.OFF) {
-                            "Bluetooth is Off. Turn on Bluetooth to scan sensors."
+                            "Bluetooth is Off. Turn on Bluetooth to scan labels."
                         } else {
-                            "Nearby devices permission required to scan."
+                            "Nearby broadcasts permission required to scan."
                         }
                     )
                     TextButton(onClick = onOpenBluetoothSettings) { Text("Turn on Bluetooth") }
@@ -97,8 +97,8 @@ fun DashboardScreen(
                 item {
                     Card(modifier = Modifier.padding(16.dp)) {
                         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("No sensors added yet", style = MaterialTheme.typography.titleMedium)
-                            Text("Tap Add Sensor to scan for nearby IN120 devices.")
+                            Text("No labels added yet", style = MaterialTheme.typography.titleMedium)
+                            Text("Tap Add Label to scan for nearby IN120 broadcasts.")
                         }
                     }
                 }
@@ -135,9 +135,9 @@ fun DashboardScreen(
             item {
                 Card(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                     Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Nearby devices", style = MaterialTheme.typography.titleMedium)
+                        Text("Nearby broadcasts", style = MaterialTheme.typography.titleMedium)
                         if (uiState.nearbySensors.isEmpty()) {
-                            Text("No nearby unsaved devices right now.")
+                            Text("No nearby unsaved broadcasts right now.")
                         }
                     }
                 }
@@ -171,8 +171,8 @@ fun DashboardScreen(
                 }) { Text("Delete") }
             },
             dismissButton = { TextButton(onClick = { pendingRemoveKey = null }) { Text("Cancel") } },
-            title = { Text("Delete sensor?") },
-            text = { Text("This removes it from My NanoBeacon Sensors.") },
+            title = { Text("Delete label?") },
+            text = { Text("This removes it from NanoBeacon LIVE!.") },
         )
     }
 }

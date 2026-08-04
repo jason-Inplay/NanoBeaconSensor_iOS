@@ -98,7 +98,7 @@ struct AddSensorFlowView: View {
             }
             
             ScrollView {
-              VStack(spacing: 12) {
+              LazyVStack(spacing: 12) {
                 ForEach(orderedDevices) { device in
                     AddSensorRow(device: device, unit: profileUnit(for: device), isAdded: addedStore.isAdded(device.deviceKey)) {
                         addSensor(device)
@@ -188,15 +188,17 @@ struct AddSensorFlowView: View {
 
     private func updateFrozenOrder(with devices: [DiscoveredDevice]) {
         let keys = devices.map { $0.deviceKey }
+        let keySet = Set(keys)
         if !hasFrozenOrder {
             frozenOrder = keys
             hasFrozenOrder = true
             return
         }
-        for key in keys where !frozenOrder.contains(key) {
+        var frozenSet = Set(frozenOrder)
+        for key in keys where frozenSet.insert(key).inserted {
             frozenOrder.append(key)
         }
-        frozenOrder.removeAll { !keys.contains($0) }
+        frozenOrder.removeAll { !keySet.contains($0) }
     }
 
     private func matchesSearch(_ device: DiscoveredDevice) -> Bool {
@@ -262,10 +264,12 @@ private struct AddSensorRow: View {
 
     var body: some View {
         Card {
-            HStack(spacing: 12) {
+            HStack(alignment: .top, spacing: 12) {
+                NanoBeaconSensorIconView(visual: iconVisual, size: 46)
                 VStack(alignment: .leading, spacing: 6) {
                     Text(device.displayName)
                         .font(.headline)
+                        .lineLimit(2)
                     Text(signalText)
                         .font(.caption)
                         .foregroundColor(AppStyle.secondaryText)
@@ -294,8 +298,23 @@ private struct AddSensorRow: View {
         }
     }
 
+    private var iconVisual: NanoBeaconSensorVisual {
+        NanoBeaconSensorVisualResolver.resolve(
+            profile: nil,
+            savedSensor: nil,
+            hasTemperature: device.temperatureC != nil,
+            hasVcc: device.batteryVoltage != nil,
+            hasGpio: device.gpioStateHigh != nil,
+            gpioHigh: device.gpioStateHigh == true,
+            hasLogging: false,
+            isRecentlySeen: Date().timeIntervalSince(device.lastSeen) < NanoBeaconFreshness.recentlySeenInterval,
+            isConfigured: device.temperatureC != nil || device.batteryVoltage != nil || device.gpioStateHigh != nil
+        )
+    }
+
     private var signalText: String {
         let rssi = device.rssi
+        if rssi <= -127 { return "Signal: Unavailable" }
         if rssi >= -60 { return "Signal: Strong" }
         if rssi >= -80 { return "Signal: OK" }
         return "Signal: Weak"
@@ -307,7 +326,7 @@ private struct AddSensorRow: View {
     }
 
     private var statusText: String {
-        if device.isConnected {
+        if isAdded && device.isConnected {
             return "Connected"
         }
         if Date().timeIntervalSince(device.lastSeen) >= 8 {
@@ -317,7 +336,7 @@ private struct AddSensorRow: View {
     }
 
     private var statusColor: Color {
-        device.isConnected ? AppStyle.accent : AppStyle.secondaryText
+        (isAdded && device.isConnected) ? AppStyle.accent : AppStyle.secondaryText
     }
 }
 

@@ -10,6 +10,8 @@ struct DeviceSettingsView: View {
     @State private var profile: DeviceProfile
     @State private var slopeText: String = ""
     @State private var temperatureOffsetText: String = ""
+    @State private var vccSlopeText: String = ""
+    @State private var vccValueOffsetText: String = ""
     @State private var lowThresholdText: String = ""
     @State private var highThresholdText: String = ""
     @State private var lastFocusedField: Field?
@@ -18,6 +20,8 @@ struct DeviceSettingsView: View {
     private enum Field: Hashable {
         case slope
         case temperatureOffset
+        case vccSlope
+        case vccValueOffset
         case lowThreshold
         case highThreshold
     }
@@ -89,7 +93,7 @@ struct DeviceSettingsView: View {
                             Spacer()
                             TextField("", text: $slopeText)
                                 .multilineTextAlignment(.trailing)
-                                .keyboardType(.decimalPad)
+                                .keyboardType(.numbersAndPunctuation)
                                 .textFieldStyle(.roundedBorder)
                                 .frame(width: 120)
                                 .focused($focusedField, equals: .slope)
@@ -106,10 +110,38 @@ struct DeviceSettingsView: View {
                             Spacer()
                             TextField("", text: $temperatureOffsetText)
                                 .multilineTextAlignment(.trailing)
-                                .keyboardType(.decimalPad)
+                                .keyboardType(.numbersAndPunctuation)
                                 .textFieldStyle(.roundedBorder)
                                 .frame(width: 120)
                                 .focused($focusedField, equals: .temperatureOffset)
+                        }
+
+                        HStack {
+                            Text("VCC Data Slope")
+                            Spacer()
+                            TextField("", text: $vccSlopeText)
+                                .multilineTextAlignment(.trailing)
+                                .keyboardType(.numbersAndPunctuation)
+                                .textFieldStyle(.roundedBorder)
+                                .frame(width: 120)
+                                .focused($focusedField, equals: .vccSlope)
+                        }
+
+                        if vccSlopeError != nil {
+                            Text("VCC data slope must be greater than 0.")
+                                .font(.caption)
+                                .foregroundColor(AppStyle.warning)
+                        }
+
+                        HStack {
+                            Text("VCC Value Offset")
+                            Spacer()
+                            TextField("", text: $vccValueOffsetText)
+                                .multilineTextAlignment(.trailing)
+                                .keyboardType(.numbersAndPunctuation)
+                                .textFieldStyle(.roundedBorder)
+                                .frame(width: 120)
+                                .focused($focusedField, equals: .vccValueOffset)
                         }
 
                         Picker("Units", selection: binding(for: \DeviceProfile.unit)) {
@@ -208,9 +240,16 @@ struct DeviceSettingsView: View {
         profile.slope <= 0 ? "Required" : nil
     }
 
+    private var vccSlopeError: String? {
+        let effective = profile.vccScale ?? BLEParser.defaultVccScale
+        return effective <= 0 ? "Required" : nil
+    }
+
     private func syncDraftFieldsFromProfile() {
         slopeText = decimalString(profile.slope)
         temperatureOffsetText = decimalString(profile.temperatureOffset)
+        vccSlopeText = decimalString(profile.vccScale ?? BLEParser.defaultVccScale)
+        vccValueOffsetText = decimalString(profile.vccValueOffset)
         lowThresholdText = decimalString(profile.lowThresholdC)
         highThresholdText = decimalString(profile.highThresholdC)
     }
@@ -218,6 +257,8 @@ struct DeviceSettingsView: View {
     private func commitAllTextFields() {
         commitSlope()
         commitTemperatureOffset()
+        commitVccSlope()
+        commitVccValueOffset()
         commitLowThreshold()
         commitHighThreshold()
     }
@@ -228,6 +269,10 @@ struct DeviceSettingsView: View {
             commitSlope()
         case .temperatureOffset:
             commitTemperatureOffset()
+        case .vccSlope:
+            commitVccSlope()
+        case .vccValueOffset:
+            commitVccValueOffset()
         case .lowThreshold:
             commitLowThreshold()
         case .highThreshold:
@@ -250,6 +295,22 @@ struct DeviceSettingsView: View {
             profile.temperatureOffset = value
         } fallback: {
             temperatureOffsetText = decimalString(profile.temperatureOffset)
+        }
+    }
+
+    private func commitVccSlope() {
+        commitDecimal(text: vccSlopeText, current: profile.vccScale ?? BLEParser.defaultVccScale) { value in
+            profile.vccScale = value
+        } fallback: {
+            vccSlopeText = decimalString(profile.vccScale ?? BLEParser.defaultVccScale)
+        }
+    }
+
+    private func commitVccValueOffset() {
+        commitDecimal(text: vccValueOffsetText, current: profile.vccValueOffset) { value in
+            profile.vccValueOffset = value
+        } fallback: {
+            vccValueOffsetText = decimalString(profile.vccValueOffset)
         }
     }
 

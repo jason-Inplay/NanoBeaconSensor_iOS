@@ -24,6 +24,7 @@ struct AppSettingsSnapshot: Codable, Equatable {
     var manufacturerCompanyId: UInt16
     var bdAddressOffsetFromCompanyId: Int?
     var bdAddressLength: Int
+    var debugBypassAllFilters: Bool
 
     var loggingEnabled: Bool
     var loggingIntervalSeconds: Int
@@ -34,16 +35,18 @@ struct AppSettingsSnapshot: Codable, Equatable {
         manufacturerCompanyId: 0x0505,
         bdAddressOffsetFromCompanyId: nil,
         bdAddressLength: 6,
+        debugBypassAllFilters: false,
         loggingEnabled: true,
         loggingIntervalSeconds: 10,
         maxLogDays: 7
     )
 
-    init(macExtractionConfig: MacExtractionConfig, manufacturerCompanyId: UInt16, bdAddressOffsetFromCompanyId: Int?, bdAddressLength: Int, loggingEnabled: Bool, loggingIntervalSeconds: Int, maxLogDays: Int) {
+    init(macExtractionConfig: MacExtractionConfig, manufacturerCompanyId: UInt16, bdAddressOffsetFromCompanyId: Int?, bdAddressLength: Int, debugBypassAllFilters: Bool, loggingEnabled: Bool, loggingIntervalSeconds: Int, maxLogDays: Int) {
         self.macExtractionConfig = macExtractionConfig
         self.manufacturerCompanyId = manufacturerCompanyId
         self.bdAddressOffsetFromCompanyId = bdAddressOffsetFromCompanyId
         self.bdAddressLength = bdAddressLength
+        self.debugBypassAllFilters = debugBypassAllFilters
         self.loggingEnabled = loggingEnabled
         self.loggingIntervalSeconds = loggingIntervalSeconds
         self.maxLogDays = maxLogDays
@@ -55,6 +58,7 @@ struct AppSettingsSnapshot: Codable, Equatable {
         manufacturerCompanyId = try container.decodeIfPresent(UInt16.self, forKey: .manufacturerCompanyId) ?? 0x0505
         bdAddressOffsetFromCompanyId = try container.decodeIfPresent(Int.self, forKey: .bdAddressOffsetFromCompanyId)
         bdAddressLength = try container.decodeIfPresent(Int.self, forKey: .bdAddressLength) ?? 6
+        debugBypassAllFilters = try container.decodeIfPresent(Bool.self, forKey: .debugBypassAllFilters) ?? false
         loggingEnabled = try container.decodeIfPresent(Bool.self, forKey: .loggingEnabled) ?? true
         loggingIntervalSeconds = try container.decodeIfPresent(Int.self, forKey: .loggingIntervalSeconds) ?? 10
         maxLogDays = try container.decodeIfPresent(Int.self, forKey: .maxLogDays) ?? 7
@@ -170,7 +174,7 @@ enum MacAddress {
     }
 
     static func validationError(for value: String) -> String? {
-        isValid(value) ? nil : "Invalid MAC. Use format AA:BB:CC:DD:EE:FF"
+        isValid(value) ? nil : "Invalid advertised device ID. Use format AA:BB:CC:DD:EE:FF"
     }
 }
 

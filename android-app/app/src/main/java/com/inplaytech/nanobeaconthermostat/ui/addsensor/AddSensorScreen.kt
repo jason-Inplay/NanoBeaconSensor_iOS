@@ -83,9 +83,9 @@ fun AddSensorScreen(
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(
                         if (uiState.bluetoothState == BluetoothState.OFF) {
-                            "Bluetooth is Off. Turn on Bluetooth to scan sensors."
+                            "Bluetooth is Off. Turn on Bluetooth to scan labels."
                         } else {
-                            "Nearby devices permission required to scan."
+                            "Nearby broadcasts permission required to scan."
                         }
                     )
                     TextButton(onClick = onOpenBluetoothSettings) { Text("Turn on Bluetooth") }

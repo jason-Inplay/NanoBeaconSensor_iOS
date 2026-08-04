@@ -19,18 +19,18 @@ import com.inplaytech.nanobeaconthermostat.BuildConfig
 @Composable
 fun AboutScreen() {
     Column(modifier = Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("NanoBeacon Thermostat", style = MaterialTheme.typography.headlineSmall)
-        Text("Companion app for InPlay IN120 BLE advertising-only temperature sensors. Scans nearby sensors and displays live temperature data from broadcast packets.")
-        Text("Requires compatible InPlay IN120 temperature sensor hardware to display live readings.")
+        Text("NanoBeacon LIVE!", style = MaterialTheme.typography.headlineSmall)
+        Text("Companion app for InPlay IN120 BLE advertising-only labels and broadcast devices. Scans nearby broadcasts and displays live data from payload packets.")
+        Text("Requires compatible InPlay IN120 hardware to display live readings.")
         Text("Connected means matched device detected and receiving broadcasts (no BLE pairing).")
         Text("Version ${BuildConfig.VERSION_NAME} (Build ${BuildConfig.VERSION_CODE})")
 
         Card {
             Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                LinkRow("Privacy Policy", "https://github.com/InPlay-Jason-Personal/NanobeaconThermostat/blob/main/PRIVACY.md")
-                LinkRow("Terms of Use", "https://github.com/InPlay-Jason-Personal/NanobeaconThermostat/blob/main/TERMS.md")
-                LinkRow("Support", "https://github.com/InPlay-Jason-Personal/NanobeaconThermostat/blob/main/SUPPORT.md")
-                LinkRow("Security", "https://github.com/InPlay-Jason-Personal/NanobeaconThermostat/blob/main/SECURITY.md")
+                LinkRow("Privacy Policy", "https://github.com/jason-Inplay/NanoBeaconSensor_iOS/blob/main/PRIVACY.md")
+                LinkRow("Terms of Use", "https://github.com/jason-Inplay/NanoBeaconSensor_iOS/blob/main/TERMS.md")
+                LinkRow("Support", "https://github.com/jason-Inplay/NanoBeaconSensor_iOS/blob/main/SUPPORT.md")
+                LinkRow("Security", "https://github.com/jason-Inplay/NanoBeaconSensor_iOS/blob/main/SECURITY.md")
             }
         }
 

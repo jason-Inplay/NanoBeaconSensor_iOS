@@ -1,4 +1,4 @@
-# Security Policy
+# NanoBeacon LIVE! Security Policy
 
 ## Supported Versions
 
@@ -15,7 +15,7 @@ If you discover a security vulnerability, please report it responsibly.
 
 ### How to report
 - Email: **contact@inplay-tech.com**
-- Subject: **Security Issue – NanoBeacon Sensor App**
+- Subject: **Security Issue – NanoBeacon LIVE!**
 
 Please include:
 - A clear description of the issue

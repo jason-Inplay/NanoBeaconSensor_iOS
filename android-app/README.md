@@ -1,6 +1,6 @@
-# NanoBeacon Thermostat (Android)
+# NanoBeacon LIVE! (Android)
 
-Production Android app for InPlay IN120 BLE advertising-only temperature sensors.
+Production Android app for InPlay IN120 BLE advertising-only labels and broadcast devices.
 
 ## Run
 1. Open `android-app` in Android Studio Giraffe+.
@@ -25,7 +25,7 @@ This app does not pair and does not connect with GATT.
 - `ui/`: Compose screens + view models.
 
 ## Key Behaviors
-- Stable Add Sensor list ordering via frozen order list.
+- Stable Add Label list ordering via frozen order list.
 - Device dedupe via deterministic `deviceKey` from company ID + name + payload unique bytes/hash.
 - Per-device parsing profile persisted with offsets/slope and `vccDataOffset`.
 - Dashboard keeps updating in foreground observer mode.

@@ -7,39 +7,40 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-CE0000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF08D6F02F40106D00636890 /* Assets.xcassets */; };
-CE0000000000000000000002 /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF08D6F32F40106D00636890 /* Media.xcassets */; };
-CE0000000000000000000003 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BF08D6F22F40106D00636890 /* LaunchScreen.storyboard */; };
-CE0000000000000000000101 /* DeviceProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6CD2F40106D00636890 /* DeviceProfile.swift */; };
-CE0000000000000000000102 /* DiscoveredDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6CE2F40106D00636890 /* DiscoveredDevice.swift */; };
-CE0000000000000000000103 /* LiveDeviceState.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6CF2F40106D00636890 /* LiveDeviceState.swift */; };
-CE0000000000000000000104 /* TemperatureLogRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D02F40106D00636890 /* TemperatureLogRecord.swift */; };
-CE0000000000000000000105 /* AddedSensorsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D22F40106D00636890 /* AddedSensorsStore.swift */; };
-CE0000000000000000000106 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D32F40106D00636890 /* AppSettings.swift */; };
-CE0000000000000000000107 /* BLEManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D42F40106D00636890 /* BLEManager.swift */; };
-CE0000000000000000000108 /* BLEParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D52F40106D00636890 /* BLEParser.swift */; };
-CE0000000000000000000109 /* BLEProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D62F40106D00636890 /* BLEProfile.swift */; };
-CE000000000000000000010A /* DeviceProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D72F40106D00636890 /* DeviceProfileStore.swift */; };
-CE000000000000000000010B /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D82F40106D00636890 /* NotificationManager.swift */; };
-CE000000000000000000010C /* TemperatureLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D92F40106D00636890 /* TemperatureLogStore.swift */; };
-CE000000000000000000010D /* ThresholdEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DA2F40106D00636890 /* ThresholdEvaluator.swift */; };
-CE000000000000000000010E /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DC2F40106D00636890 /* AppInfo.swift */; };
-CE000000000000000000010F /* StartupProfiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DD2F40106D00636890 /* StartupProfiler.swift */; };
-CE0000000000000000000110 /* DeviceListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DF2F40106D00636890 /* DeviceListViewModel.swift */; };
-CE0000000000000000000111 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E12F40106D00636890 /* AboutView.swift */; };
-CE0000000000000000000112 /* AddSensorFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E32F40106D00636890 /* AddSensorFlowView.swift */; };
-CE0000000000000000000113 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E42F40106D00636890 /* DashboardView.swift */; };
-CE0000000000000000000114 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E52F40106D00636890 /* DesignSystem.swift */; };
-CE0000000000000000000115 /* DeviceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E62F40106D00636890 /* DeviceDetailView.swift */; };
-CE0000000000000000000116 /* DeviceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E72F40106D00636890 /* DeviceListView.swift */; };
-CE0000000000000000000117 /* DeviceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E82F40106D00636890 /* DeviceSettingsView.swift */; };
-CE0000000000000000000118 /* FullScreenRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E92F40106D00636890 /* FullScreenRootView.swift */; };
-CE0000000000000000000119 /* HistoryChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EA2F40106D00636890 /* HistoryChartView.swift */; };
-CE000000000000000000011A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EB2F40106D00636890 /* OnboardingView.swift */; };
-CE000000000000000000011B /* RootFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EC2F40106D00636890 /* RootFlowView.swift */; };
-CE000000000000000000011C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6ED2F40106D00636890 /* SettingsView.swift */; };
-CE000000000000000000011D /* ThermostatDialDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EE2F40106D00636890 /* ThermostatDialDisplayView.swift */; };
-CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6F52F40106D00636890 /* NanoBeacon_ThermostatApp.swift */; };
+		CE0000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF08D6F02F40106D00636890 /* Assets.xcassets */; };
+		CE0000000000000000000002 /* Media.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BF08D6F32F40106D00636890 /* Media.xcassets */; };
+		CE0000000000000000000003 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = BF08D6F22F40106D00636890 /* LaunchScreen.storyboard */; };
+		CE0000000000000000000101 /* DeviceProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6CD2F40106D00636890 /* DeviceProfile.swift */; };
+		CE0000000000000000000102 /* DiscoveredDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6CE2F40106D00636890 /* DiscoveredDevice.swift */; };
+		CE0000000000000000000103 /* LiveDeviceState.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6CF2F40106D00636890 /* LiveDeviceState.swift */; };
+		CE0000000000000000000104 /* TemperatureLogRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D02F40106D00636890 /* TemperatureLogRecord.swift */; };
+		CE0000000000000000000105 /* AddedSensorsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D22F40106D00636890 /* AddedSensorsStore.swift */; };
+		CE0000000000000000000106 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D32F40106D00636890 /* AppSettings.swift */; };
+		CE0000000000000000000107 /* BLEManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D42F40106D00636890 /* BLEManager.swift */; };
+		CE0000000000000000000108 /* BLEParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D52F40106D00636890 /* BLEParser.swift */; };
+		CE0000000000000000000109 /* BLEProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D62F40106D00636890 /* BLEProfile.swift */; };
+		CE000000000000000000010A /* DeviceProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D72F40106D00636890 /* DeviceProfileStore.swift */; };
+		CE000000000000000000010B /* NotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D82F40106D00636890 /* NotificationManager.swift */; };
+		CE000000000000000000010C /* TemperatureLogStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6D92F40106D00636890 /* TemperatureLogStore.swift */; };
+		CE000000000000000000010D /* ThresholdEvaluator.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DA2F40106D00636890 /* ThresholdEvaluator.swift */; };
+		CE000000000000000000010E /* AppInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DC2F40106D00636890 /* AppInfo.swift */; };
+		CE000000000000000000010F /* StartupProfiler.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DD2F40106D00636890 /* StartupProfiler.swift */; };
+		CE0000000000000000000110 /* DeviceListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6DF2F40106D00636890 /* DeviceListViewModel.swift */; };
+		CE0000000000000000000111 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E12F40106D00636890 /* AboutView.swift */; };
+		CE0000000000000000000112 /* AddSensorFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E32F40106D00636890 /* AddSensorFlowView.swift */; };
+		CE0000000000000000000113 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E42F40106D00636890 /* DashboardView.swift */; };
+		CE0000000000000000000114 /* DesignSystem.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E52F40106D00636890 /* DesignSystem.swift */; };
+		CE0000000000000000000115 /* DeviceDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E62F40106D00636890 /* DeviceDetailView.swift */; };
+		CE0000000000000000000116 /* DeviceListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E72F40106D00636890 /* DeviceListView.swift */; };
+		CE0000000000000000000117 /* DeviceSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E82F40106D00636890 /* DeviceSettingsView.swift */; };
+		CE0000000000000000000118 /* FullScreenRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6E92F40106D00636890 /* FullScreenRootView.swift */; };
+		CE0000000000000000000119 /* HistoryChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EA2F40106D00636890 /* HistoryChartView.swift */; };
+		CE000000000000000000011A /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EB2F40106D00636890 /* OnboardingView.swift */; };
+		CE000000000000000000011B /* RootFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EC2F40106D00636890 /* RootFlowView.swift */; };
+		CE000000000000000000011C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6ED2F40106D00636890 /* SettingsView.swift */; };
+		CE000000000000000000011D /* ThermostatDialDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6EE2F40106D00636890 /* ThermostatDialDisplayView.swift */; };
+		CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF08D6F52F40106D00636890 /* NanoBeacon_ThermostatApp.swift */; };
+		CE1000000000000000000301 /* HistoryChartSegmenterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE1000000000000000000302 /* HistoryChartSegmenterTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -96,6 +97,7 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 		BF08D6F92F40107600636890 /* LogThrottlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogThrottlerTests.swift; sourceTree = "<group>"; };
 		BF08D6FA2F40107600636890 /* ParsingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ParsingTests.swift; sourceTree = "<group>"; };
 		BF08D6FB2F40107600636890 /* ThresholdTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThresholdTests.swift; sourceTree = "<group>"; };
+		CE1000000000000000000302 /* HistoryChartSegmenterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryChartSegmenterTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -121,7 +123,7 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 			children = (
 				BF4FCE7A2F3860A800CE9271 /* Frameworks */,
 				A1B2C3D4E5F60718293A4B5E /* Products */,
-				BF08D6F72F40106D00636890 /* NanoBeacon Sensor */,
+				BF08D6F72F40106D00636890 /* NanoBeacon Sensor_iOS */,
 				BF08D6FC2F40107600636890 /* NanoBeacon ThermostatTests */,
 			);
 			sourceTree = "<group>";
@@ -200,7 +202,7 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 			path = Views;
 			sourceTree = "<group>";
 		};
-		BF08D6F72F40106D00636890 /* NanoBeacon Sensor */ = {
+		BF08D6F72F40106D00636890 /* NanoBeacon Sensor_iOS */ = {
 			isa = PBXGroup;
 			children = (
 				BF08D6D12F40106D00636890 /* Models */,
@@ -223,6 +225,7 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 			isa = PBXGroup;
 			children = (
 				BF08D6F82F40107600636890 /* Info.plist */,
+				CE1000000000000000000302 /* HistoryChartSegmenterTests.swift */,
 				BF08D6F92F40107600636890 /* LogThrottlerTests.swift */,
 				BF08D6FA2F40107600636890 /* ParsingTests.swift */,
 				BF08D6FB2F40107600636890 /* ThresholdTests.swift */,
@@ -318,6 +321,13 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		A1B2C3D4E5F60718293A4C13 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		CE0000000000000000000201 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -325,13 +335,6 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 				CE0000000000000000000001 /* Assets.xcassets in Resources */,
 				CE0000000000000000000002 /* Media.xcassets in Resources */,
 				CE0000000000000000000003 /* LaunchScreen.storyboard in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A1B2C3D4E5F60718293A4C13 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -379,6 +382,7 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CE1000000000000000000301 /* HistoryChartSegmenterTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -494,22 +498,22 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 19;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = K2D6939TRV;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
 				INFOPLIST_FILE = "NanoBeacon Sensor_iOS/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "NanoBeacon Sensor_iOS ";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_CFBundleDisplayName = "NanoBeacon LIVE! ";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_UIDeviceFamily = 1;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.01;
 				MACH_O_TYPE = mh_execute;
-				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconSensor;
+				MARKETING_VERSION = 1.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconthermostat;
 				PRODUCT_NAME = "NanoBeacon Sensor";
 				SKIP_INSTALL = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -529,22 +533,22 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_ENTITLEMENTS = "";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 19;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = K2D6939TRV;
+				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
 				INFOPLIST_FILE = "NanoBeacon Sensor_iOS/Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "NanoBeacon Sensor_iOS";
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.developer-tools";
+				INFOPLIST_KEY_CFBundleDisplayName = "NanoBeacon LIVE!";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
 				INFOPLIST_KEY_UIDeviceFamily = 1;
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.01;
 				MACH_O_TYPE = mh_execute;
-				EXECUTABLE_NAME = "$(PRODUCT_NAME)";
-				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconSensor;
+				MARKETING_VERSION = 1.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconthermostat;
 				PRODUCT_NAME = "NanoBeacon Sensor";
 				SKIP_INSTALL = NO;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -562,19 +566,21 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 19;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = "NanoBeacon ThermostatTests/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.01;
+				MARKETING_VERSION = 1.1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconthermostatTests;
 				PRODUCT_NAME = "NanoBeacon ThermostatTests";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NanoBeacon Sensor.app/NanoBeacon Sensor";
@@ -587,19 +593,21 @@ CE000000000000000000011E /* NanoBeacon_ThermostatApp.swift in Sources */ = {isa 
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 19;
 				DEAD_CODE_STRIPPING = YES;
 				DEVELOPMENT_TEAM = "";
 				INFOPLIST_FILE = "NanoBeacon ThermostatTests/Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 					"@loader_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.01;
+				MARKETING_VERSION = 1.1.4;
 				PRODUCT_BUNDLE_IDENTIFIER = com.inplaytech.nanobeaconthermostatTests;
 				PRODUCT_NAME = "NanoBeacon ThermostatTests";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NanoBeacon Sensor.app/NanoBeacon Sensor";

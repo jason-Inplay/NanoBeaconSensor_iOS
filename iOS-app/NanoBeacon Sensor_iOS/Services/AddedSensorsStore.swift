@@ -121,27 +121,36 @@ final class AddedSensorsStore: ObservableObject {
         persist()
     }
 
-    func addOrUpdate(_ sensor: SavedSensor) {
-        if let bd = sensor.expectedBdAddress,
-           let normalized = BLEParser.normalizedMacString(bd),
-           let index = sensors.firstIndex(where: { BLEParser.normalizedMacString($0.expectedBdAddress ?? "") == normalized }) {
-            var replacement = sensor
-            replacement.id = sensors[index].id
-            sensors[index] = replacement
-            persist()
-            return
-        }
-        if let index = sensors.firstIndex(where: { $0.id == sensor.id }) {
-            sensors[index] = sensor
-        } else {
-            sensors.append(sensor)
-        }
+func addOrUpdate(_ sensor: SavedSensor) {
+    if let bd = sensor.expectedBdAddress,
+       let normalized = BLEParser.normalizeBdAddress(input: bd),
+       let index = sensors.firstIndex(where: { BLEParser.normalizeBdAddress(input: $0.expectedBdAddress ?? "") == normalized }) {
+        var replacement = sensor
+        replacement.id = sensors[index].id
+        replacement.expectedBdAddress = BLEParser.formatBdAddress(normalized: normalized)
+        sensors[index] = replacement
         persist()
+        return
     }
 
-    func sensor(matchingExpectedBdAddress bdAddress: String) -> SavedSensor? {
-        guard let normalized = BLEParser.normalizedMacString(bdAddress) else { return nil }
-        return sensors.first(where: { BLEParser.normalizedMacString($0.expectedBdAddress ?? "") == normalized })
+    var normalizedSensor = sensor
+    if let bd = sensor.expectedBdAddress,
+       let normalized = BLEParser.normalizeBdAddress(input: bd) {
+        normalizedSensor.expectedBdAddress = BLEParser.formatBdAddress(normalized: normalized)
+    }
+
+    if let index = sensors.firstIndex(where: { $0.id == sensor.id }) {
+        sensors[index] = normalizedSensor
+    } else {
+        sensors.append(normalizedSensor)
+    }
+    persist()
+}
+
+func sensor(matchingExpectedBdAddress bdAddress: String) -> SavedSensor? {
+
+        guard let normalized = BLEParser.normalizeBdAddress(input: bdAddress) else { return nil }
+        return sensors.first(where: { BLEParser.normalizeBdAddress(input: $0.expectedBdAddress ?? "") == normalized })
     }
 
     func sensor(for key: String) -> SavedSensor? {
